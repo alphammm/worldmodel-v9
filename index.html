@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Models · The Next AI Paradigm — CloudAlpha Investment Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1d3a6e;
+    --navy-deep: #0f2347;
+    --navy-soft: #4a6593;
+    --gold: #b08d39;
+    --gold-soft: #d4af6a;
+    --ink: #1a1f2e;
+    --gray: #6b7689;
+    --gray-light: #9aa3b5;
+    --line: #e1e4ea;
+    --bg: #ffffff;
+    --bg-soft: #fafaf7;
+    --bg-card: #f6f7f9;
+    --bg-warm: #f8f5ee;
+  }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Serif SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .deck { width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 56px 72px 48px;
+    display: none;
+    flex-direction: column;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+
+  /* Header bar (every page) */
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-logo {
+    height: 28px;
+  }
+  .header-text {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+  }
+  .header-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--line);
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    font-weight: 600;
+  }
+  .page-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gray-light);
+  }
+
+  /* Title block */
+  .title {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .title .accent { color: var(--navy); font-weight: 700; }
+  .title .gold { color: var(--gold); font-weight: 700; }
+  .title .red { color: #b03a3a; font-weight: 700; }
+  .subtitle {
+    font-size: 16px;
+    color: var(--gray);
+    line-height: 1.55;
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  .subtitle strong { color: var(--ink); font-weight: 600; }
+
+  /* Cover */
+  .cover {
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(29, 58, 110, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(176, 141, 57, 0.05) 0%, transparent 55%),
+      var(--bg);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 80px;
+  }
+  .cover-logo { width: 320px; margin-bottom: 36px; }
+  .cover-eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+  .cover-title {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--navy-deep);
+    margin-bottom: 20px;
+  }
+  .cover-title .gold { color: var(--gold); font-style: italic; }
+  .cover-sub {
+    font-size: 18px;
+    color: var(--gray);
+    max-width: 720px;
+    line-height: 1.55;
+    margin-bottom: 36px;
+  }
+  .cover-quote {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--navy);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 28px;
+    max-width: 720px;
+    line-height: 1.6;
+  }
+  .cover-quote-attr {
+    display: block;
+    font-style: normal;
+    font-size: 11px;
+    color: var(--gray-light);
+    margin-top: 8px;
+    letter-spacing: 1px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .cover-meta {
+    position: absolute;
+    bottom: 32px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 80px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gray-light);
+  }
+
+  /* Body */
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-3-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 22px 24px;
+  }
+  .card.warm { background: var(--bg-warm); border-color: rgba(176, 141, 57, 0.2); }
+  .card.navy { background: rgba(29, 58, 110, 0.04); border-color: rgba(29, 58, 110, 0.18); }
+  .card.warn { background: #fdf6f6; border-color: rgba(176, 58, 58, 0.18); }
+
+  .card-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .card-title.gold { color: var(--gold); }
+  .card-title.red { color: #b03a3a; }
+  .card-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .card-body strong { color: var(--navy-deep); font-weight: 700; }
+  .card-body .em { color: var(--navy); font-weight: 600; }
+  .card-body .red { color: #b03a3a; font-weight: 600; }
+
+  ul.bullets { list-style: none; padding: 0; }
+  ul.bullets li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  ul.bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  ul.bullets li strong { color: var(--navy-deep); font-weight: 700; }
+  ul.bullets li .red { color: #b03a3a; font-weight: 600; }
+  ul.bullets li .em { color: var(--navy); font-weight: 600; }
+  ul.bullets li .gold { color: var(--gold); font-weight: 600; }
+
+  /* Comparison table */
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.compare th, table.compare td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  table.compare th {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray);
+    font-weight: 700;
+    background: var(--bg-card);
+    border-bottom: 2px solid var(--navy);
+  }
+  table.compare td.col-name {
+    font-weight: 700;
+    color: var(--navy-deep);
+    font-size: 13px;
+  }
+  table.compare tr.highlight { background: rgba(29, 58, 110, 0.04); }
+  table.compare .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(29, 58, 110, 0.12);
+    color: var(--navy);
+    letter-spacing: 0.3px;
+  }
+  table.compare .pill.red { background: rgba(176, 58, 58, 0.12); color: #b03a3a; }
+  table.compare .pill.gold { background: rgba(176, 141, 57, 0.15); color: var(--gold); }
+  table.compare .pill.gray { background: rgba(154, 163, 181, 0.18); color: var(--gray); }
+
+  /* Big stat */
+  .big-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .big-stat .num {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--navy-deep);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .big-stat .num.gold { color: var(--gold); }
+  .big-stat .unit { color: var(--gray); font-size: 13px; }
+
+  /* VS flow */
+  .vs-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .vs-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: 'EB Garamond', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 22px;
+  }
+
+  /* Stage / timeline */
+  .stage {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--navy);
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .stage .num {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 50px;
+    font-style: italic;
+  }
+  .stage-content { flex: 1; }
+  .stage-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy-deep);
+    margin-bottom: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .stage-body { font-size: 13px; color: var(--ink); line-height: 1.55; }
+
+  /* Highlight box */
+  .highlight {
+    background: linear-gradient(135deg, rgba(29, 58, 110, 0.06) 0%, rgba(29, 58, 110, 0.01) 100%);
+    border-left: 3px solid var(--navy);
+    padding: 16px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .highlight strong { color: var(--navy-deep); }
+  .highlight .em { color: var(--navy); font-weight: 600; }
+  .highlight.warn {
+    background: linear-gradient(135deg, rgba(176, 58, 58, 0.06) 0%, rgba(176, 58, 58, 0.01) 100%);
+    border-left-color: #b03a3a;
+  }
+  .highlight.gold {
+    background: linear-gradient(135deg, rgba(176, 141, 57, 0.08) 0%, rgba(176, 141, 57, 0.01) 100%);
+    border-left-color: var(--gold);
+  }
+
+  /* Pillar items */
+  .pillar {
+    background: rgba(29, 58, 110, 0.04);
+    border: 1px solid rgba(29, 58, 110, 0.16);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .pillar-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .pillar-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy-deep);
+    margin-bottom: 5px;
+  }
+  .pillar-body { font-size: 12px; color: var(--ink); line-height: 1.55; }
+
+  /* Investor takeaway */
+  .takeaway {
+    margin-top: auto;
+    background: linear-gradient(135deg, rgba(176, 141, 57, 0.10) 0%, rgba(176, 141, 57, 0.02) 100%);
+    border: 1px solid rgba(176, 141, 57, 0.28);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .takeaway::before {
+    content: 'CloudAlpha 视角';
+    display: inline-block;
+    font-family: 'EB Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-right: 12px;
+    padding: 3px 8px;
+    background: rgba(176, 141, 57, 0.15);
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .takeaway strong { color: var(--navy-deep); }
+  .takeaway .em { color: var(--gold); font-weight: 600; }
+
+  /* TOC */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .toc-num {
+    font-family: 'EB Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 30px;
+    font-style: italic;
+  }
+  .toc-content { flex: 1; }
+  .toc-title { font-family: 'EB Garamond', serif; font-size: 16px; font-weight: 700; color: var(--navy-deep); margin-bottom: 3px; }
+  .toc-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+  /* Dual list */
+  .dual-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .dual-list h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .dual-list .opp h3 { color: var(--navy); }
+  .dual-list .risk h3 { color: #b03a3a; }
+  .dual-list ol { padding-left: 20px; }
+  .dual-list ol li {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 9px;
+  }
+  .dual-list ol li strong { color: var(--navy-deep); }
+
+  /* Era timeline */
+  .era-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    position: relative;
+  }
+  .era-card {
+    position: relative;
+    padding: 18px 20px;
+    background: var(--bg-card);
+    border-top: 3px solid var(--navy);
+    border-radius: 4px;
+  }
+  .era-card.now { background: rgba(29, 58, 110, 0.06); border-top-color: var(--navy-deep); }
+  .era-card.next { background: rgba(176, 141, 57, 0.08); border-top-color: var(--gold); }
+  .era-period { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--gray); letter-spacing: 1px; margin-bottom: 4px; }
+  .era-title { font-family: 'EB Garamond', serif; font-size: 18px; font-weight: 700; color: var(--navy-deep); margin-bottom: 8px; }
+  .era-arch { font-size: 12px; color: var(--navy); font-weight: 600; margin-bottom: 8px; }
+  .era-body { font-size: 12px; color: var(--ink); line-height: 1.55; }
+
+  /* Player map */
+  .player-region {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 18px;
+  }
+  .region-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .player-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 12px;
+    line-height: 1.4;
+    border-bottom: 1px dashed rgba(0,0,0,0.05);
+  }
+  .player-row:last-child { border: none; }
+  .player-name { color: var(--ink); font-weight: 600; }
+  .player-tag { color: var(--gray); font-size: 11px; font-style: italic; }
+
+  /* Nav */
+  .nav {
+    position: fixed;
+    bottom: 18px;
+    right: 26px;
+    display: flex;
+    gap: 6px;
+    z-index: 100;
+    align-items: center;
+  }
+  .nav button {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--navy);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-weight: 700;
+  }
+  .nav button:hover { background: var(--navy); color: white; border-color: var(--navy); }
+  .nav .counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gray);
+    min-width: 50px;
+    text-align: center;
+  }
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--navy);
+    z-index: 100;
+    transition: width 0.3s;
+  }
+
+  .footnote {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 10px;
+    color: var(--gray-light);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  /* End slide */
+  .end {
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(29, 58, 110, 0.08) 0%, transparent 60%),
+      var(--bg);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .end-logo { width: 240px; margin-bottom: 24px; opacity: 0.85; }
+  .end-title {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--navy-deep);
+    margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  .end-title .gold { color: var(--gold); font-style: italic; }
+  .end-sub {
+    font-size: 16px;
+    color: var(--gray);
+    max-width: 680px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+  }
+
+  /* ===== v3 新增内容样式 (红色标注) ===== */
+  .new-add {
+    color: #c0392b;
+    border-left: 3px solid #c0392b;
+    background: rgba(192, 57, 43, 0.04);
+    padding: 9px 13px;
+    margin-top: 10px;
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .new-add::before {
+    content: "+ NEW · v3 ";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #c0392b;
+    font-weight: 700;
+    margin-right: 8px;
+    background: rgba(192, 57, 43, 0.1);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+  .new-add strong { color: #8b1f1f; }
+  .new-add ul, .new-add ol { margin-top: 4px; margin-left: 18px; }
+  .new-add li { margin-bottom: 2px; }
+  .new-add em { color: #d35400; font-style: normal; font-weight: 600; }
+  .v3-tag {
+    display: inline-block;
+    background: #c0392b;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ===== v4 新增内容样式 (紫色标注 · LLM 研究者深度访谈 transcript) ===== */
+  .new-add-v4 {
+    color: #6b3aa0;
+    border-left: 3px solid #6b3aa0;
+    background: rgba(107, 58, 160, 0.04);
+    padding: 9px 13px;
+    margin-top: 10px;
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .new-add-v4::before {
+    content: "+ NEW · v4 ";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #6b3aa0;
+    font-weight: 700;
+    margin-right: 8px;
+    background: rgba(107, 58, 160, 0.1);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+  .new-add-v4 strong { color: #4a2670; }
+  .new-add-v4 ul, .new-add-v4 ol { margin-top: 4px; margin-left: 18px; }
+  .new-add-v4 li { margin-bottom: 2px; }
+  .new-add-v4 em { color: #8e44ad; font-style: normal; font-weight: 600; }
+  .v4-tag {
+    display: inline-block;
+    background: #6b3aa0;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ===== v5 新增内容样式 (深蓝色 · 谢赛宁深度访谈 · 张小珺《商业访谈录》) ===== */
+  .new-add-v5 {
+    color: #1e3a8a;
+    border-left: 3px solid #1e3a8a;
+    background: rgba(30, 58, 138, 0.04);
+    padding: 9px 13px;
+    margin-top: 10px;
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .new-add-v5::before {
+    content: "+ NEW · v5 谢赛宁 ";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #1e3a8a;
+    font-weight: 700;
+    margin-right: 8px;
+    background: rgba(30, 58, 138, 0.1);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+  .new-add-v5 strong { color: #0f2353; }
+  .new-add-v5 ul, .new-add-v5 ol { margin-top: 4px; margin-left: 18px; }
+  .new-add-v5 li { margin-bottom: 2px; }
+  .new-add-v5 em { color: #2563eb; font-style: normal; font-weight: 600; }
+  .new-add-v5 .quote { font-family: 'EB Garamond', 'Noto Serif SC', serif; font-style: italic; color: #1e3a8a; font-size: 13px; }
+  .v5-tag {
+    display: inline-block;
+    background: #1e3a8a;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ===== v6 三色样式 ===== */
+  /* 绿色 · Google / DeepMind World Model 内容 */
+  .v6-google {
+    color: #15803d;
+    border-left: 3px solid #15803d;
+    background: rgba(21, 128, 61, 0.04);
+    padding: 9px 13px;
+    margin-top: 10px;
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .v6-google::before {
+    content: "+ NEW · v6 谷歌 ";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #15803d;
+    font-weight: 700;
+    margin-right: 8px;
+    background: rgba(21, 128, 61, 0.1);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+  .v6-google strong { color: #14532d; }
+  .v6-google em { color: #16a34a; font-style: normal; font-weight: 600; }
+  .v6-google ul, .v6-google ol { margin-top: 4px; margin-left: 18px; }
+  .v6-google li { margin-bottom: 2px; }
+
+  /* 深红色 · v6 校正（有把握的修正） */
+  .v6-correct {
+    color: #991b1b;
+    border-left: 3px solid #991b1b;
+    background: rgba(153, 27, 27, 0.04);
+    padding: 9px 13px;
+    margin-top: 10px;
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .v6-correct::before {
+    content: "✎ v6 校正 ";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #991b1b;
+    font-weight: 700;
+    margin-right: 8px;
+    background: rgba(153, 27, 27, 0.1);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+  .v6-correct strong { color: #7f1d1d; }
+  .v6-correct em { color: #dc2626; font-style: normal; font-weight: 600; }
+
+  /* 灰色 · 存疑/未验证标记 */
+  .v6-uncertain {
+    color: #475569;
+    border-left: 3px dashed #94a3b8;
+    background: rgba(100, 116, 139, 0.04);
+    padding: 8px 12px;
+    margin-top: 8px;
+    border-radius: 0 4px 4px 0;
+    font-size: 11px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .v6-uncertain::before {
+    content: "⚠ v6 存疑 ";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #475569;
+    font-weight: 700;
+    margin-right: 8px;
+    background: rgba(100, 116, 139, 0.12);
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-style: normal;
+  }
+  .v6-uncertain strong { color: #334155; }
+
+  .v6-google-tag, .v6-correct-tag, .v6-uncertain-tag {
+    display: inline-block;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .v6-google-tag { background: #15803d; }
+  .v6-correct-tag { background: #991b1b; }
+  .v6-uncertain-tag { background: #64748b; }
+
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 · Cover -->
+  <section class="slide cover active">
+    <img src="assets/cloudalpha-logo.jpg" class="cover-logo" alt="CloudAlpha Capital Management Limited">
+    <div class="cover-eyebrow">Investment Research · Frontier AI</div>
+    <h1 class="cover-title">World Models<br/><span class="gold">— The Next AI Paradigm</span></h1>
+    <p class="cover-sub">从 LLM 范式的边界出发，理解 World Model 这一波 AI 革命的<br/>技术路径、产业格局与投资机会</p>
+    <div class="cover-quote">
+      "Brute-force scaling of data and compute will not achieve human-level intelligence.<br/>
+      The future of AI will be powered by world models."
+      <span class="cover-quote-attr">— YANN LECUN · CHAIRMAN OF AMI LABS · DEC 2025</span>
+    </div>
+    <div class="cover-meta">
+      <span>2026-05 · INVESTMENT RESEARCH</span>
+      <span>STRICTLY CONFIDENTIAL</span>
+    </div>
+  </section>
+
+  <!-- 2 · Executive Summary -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo" alt="CloudAlpha">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Executive Summary · 一页结论</span>
+      </div>
+      <span class="page-num">02 / 27</span>
+    </div>
+    <h1 class="title">三个核心判断</h1>
+    <div class="content" style="gap:14px;">
+      <div class="card navy">
+        <div class="card-title">判断 1 · 范式</div>
+        <div class="card-body">
+          AI 进入<strong>第三波架构革命</strong>：CNN（2012-2017，视觉）→ Transformer（2017-2024，语言）→ <span class="em">World Model（2025-？，感知-推理-行动闭环）</span>。LLM 是"语言模仿器"不是"世界理解器"——它在离散低维 token 上很强，但在<strong>高维连续含噪</strong>的真实世界数据（视频、传感器、物理过程）上有结构性缺陷：<span class="red">不理解物理、无持久记忆、不会规划、不能零样本迁移</span>。暴力 scaling 已触顶。
+        </div>
+      </div>
+      <div class="card navy">
+        <div class="card-title">判断 2 · 路径</div>
+        <div class="card-body">
+          世界模型已分化为<strong>三条赛道</strong>，商业终局完全不同：①<span style="color:var(--gray)">生成式模拟器</span>（Genie/GAIA/Tesla — 仅做合成数据厂）；②<span style="color:var(--gray)">生成式接口</span>（World Labs Marble — 3D 资产工具）；③<span class="em">预测脑（Predictive Brain）</span>—— 在抽象表征空间做预测、推理、规划、记忆，是真正<strong>承接 LLM 之后通用智能 substrate 的一条</strong>。前两条是 product，只有第三条是 substrate。
+        </div>
+      </div>
+      <div class="card warm">
+        <div class="card-title gold">判断 3 · 机会窗口</div>
+        <div class="card-body">
+          <strong>"Predictive Brain"路径处在非共识阶段</strong> —— Sora/视频生成的 narrative 把市场注意力吸走，真正的 substrate 玩家反而冷门、估值未充分定价。中美各有几家具备 substrate 属性的玩家：<span class="em">AMI Labs（LeCun 派系出走，欧洲）、字节 Seed、智源、Physical Intelligence、World Labs</span>。其中 <strong>AMI Labs 是 JEPA 路线的纯种龙头</strong>——具备唯一的全建制 SSL/JEPA 阵容 + 已被产业采纳的开源 IP（DINOv3/REPA/V-JEPA），是当前最可投资的 substrate 标的之一。
+        </div>
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining Xie 浓缩 thesis：</strong>
+        <p class="quote">"Silicon Valley is very LLM-pilled —— 硅谷已经深陷于 LLM，完全被它催眠了。"</p>
+        <p class="quote">"The world needs World Models. World Models need the world."</p>
+        <p class="quote">"以前是 download internet 的时代，现在是 download human 的时代。"</p>
+        <strong>核心立场：</strong> AMI 是"<em>反向 OpenAI</em>"—— 不下载互联网而下载人类；不在硅谷设总部而在巴黎；不抢 LLM 现金牛而抢 substrate 位。<strong>"我们是一个 underdog，在某种行业压迫下生存的公司。"</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · TOC -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Contents · 目录</span>
+      </div>
+      <span class="page-num">03 / 27</span>
+    </div>
+    <h1 class="title">报告结构</h1>
+    <p class="subtitle"><strong>本报告重心：行业认知 + 技术路径分析</strong>。AMI Labs 作为 substrate 路径的代表性案例 —— 团队 / 融资 / Basic info 集中在 Part III，留出最多篇幅讨论行业级 insight。</p>
+    <div class="content">
+      <div class="toc">
+        <div class="toc-item">
+          <div class="toc-num">I</div>
+          <div class="toc-content">
+            <div class="toc-title">范式认知（7 页）</div>
+            <div class="toc-desc">AI 三波架构革命 · LLM 边界 · 数据本质 · 世界模型定义 · JEPA vs Generative · 完整认知架构 · 抽象层级</div>
+          </div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">II</div>
+          <div class="toc-content">
+            <div class="toc-title">行业 Landscape（5 页）</div>
+            <div class="toc-desc">三条赛道分化 · 横向对比 · 全球玩家地图 · Predictive Brain 胜出逻辑 · 应用 TAM</div>
+          </div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">III</div>
+          <div class="toc-content">
+            <div class="toc-title">代表案例 · AMI Labs + World Labs + Google DeepMind（9 页）<span class="v6-google-tag">V6</span></div>
+            <div class="toc-desc">AMI Labs (Predictive Brain · 3 页) · World Labs (Spatial Intelligence · 3 页) · <span style="color:#15803d;">Google DeepMind (双线布局 · 3 页 NEW)</span> —— 三种世界模型范式对照</div>
+          </div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">IV</div>
+          <div class="toc-content">
+            <div class="toc-title">投资视角（3 页）</div>
+            <div class="toc-desc">行业级机会与风险 · 决策框架 · 仓位建议</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART I · 范式认知 ============ -->
+
+  <!-- 4 · Three eras -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part I · 范式认知 — 1/7</span>
+      </div>
+      <span class="page-num">04 / 27</span>
+    </div>
+    <h1 class="title">AI 三波架构革命：<span class="accent">CNN → Transformer → World Model</span></h1>
+    <p class="subtitle">每一次 trillion-dollar 机会都由<strong>架构革新</strong>而非 scale 推动 —— 我们正站在第三波的起点</p>
+    <div class="content">
+      <div class="era-timeline" style="margin-bottom:20px;">
+        <div class="era-card">
+          <div class="era-period">2012 — 2017</div>
+          <div class="era-title">视觉时代</div>
+          <div class="era-arch">CNN · 卷积神经网络</div>
+          <div class="era-body">
+            <strong>核心突破</strong>：图像分类 / 人脸识别 / 自动驾驶感知<br/>
+            <strong>价值锚定</strong>：CV 公司估值（旷视/商汤/地平线）<br/>
+            <strong>关键论文</strong>：AlexNet（2012）<br/>
+            <strong>瓶颈</strong>：序列建模、语言能力差
+          </div>
+        </div>
+        <div class="era-card now">
+          <div class="era-period">2017 — 2024 (NOW)</div>
+          <div class="era-title">语言时代</div>
+          <div class="era-arch">Transformer · 自注意力</div>
+          <div class="era-body">
+            <strong>核心突破</strong>：LLM / Diffusion / Sora<br/>
+            <strong>价值锚定</strong>：OpenAI / Anthropic / NVIDIA / Mistral<br/>
+            <strong>关键论文</strong>：Attention Is All You Need（2017）<br/>
+            <strong>瓶颈</strong>：高维连续数据、物理理解、规划
+          </div>
+        </div>
+        <div class="era-card next">
+          <div class="era-period">2025 — ?</div>
+          <div class="era-title">世界模型时代</div>
+          <div class="era-arch">JEPA / WM · 抽象表征预测</div>
+          <div class="era-body">
+            <strong>核心突破</strong>：通用具身智能 / 工业自动化 / 实时认知<br/>
+            <strong>价值锚定</strong>：<span class="red">未定价</span><br/>
+            <strong>关键论文</strong>：LeCun 2022 路径论 + JEPA 系列<br/>
+            <strong>玩家</strong>：AMI Labs / World Labs / 字节 Seed / Wayve …
+          </div>
+        </div>
+      </div>
+      <div class="highlight gold">
+        <strong>历史规律：</strong>每一波架构革新发生时，上一代龙头都<strong>无法转型</strong> —— ImageNet 时代 IBM Watson 衰落，Transformer 时代 CV 公司估值腰斩。如果世界模型范式成立，<span class="em">当前 LLM-NVIDIA 估值体系会被重估</span>，新的基础设施层（数据/编译/推理 substrate）会出现新龙头。
+      </div>
+      <div class="takeaway">
+        过去两波都用了 5–7 年完成估值切换。世界模型时代刚开始，<strong>这是布局窗口期</strong> —— 等 demo 出片、ARR 起量时已经晚了。
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · LLM Boundaries -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part I · 范式认知 — 2/7</span>
+      </div>
+      <span class="page-num">05 / 27</span>
+    </div>
+    <h1 class="title">当前 LLM 的<span class="red">"四不能"</span> —— Transformer 范式的边界</h1>
+    <p class="subtitle">为什么 AI 能赢 IMO 金牌、过律师考试、写代码，却<strong>收拾不了餐桌、20 小时学不会开车</strong>？</p>
+    <div class="content">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card warn">
+          <div class="card-title red">LLM 失效场景</div>
+          <ul class="bullets">
+            <li><strong>工业流程</strong>：高维连续传感器流建模</li>
+            <li><strong>个人助手</strong>：实时多模态 + 持续上下文</li>
+            <li><strong>通用机器人</strong>：物理理解 + 长时序规划</li>
+            <li><strong>Agentic 系统</strong>：零样本解新问题、快速适应</li>
+            <li><strong>可控/安全</strong>：在 token 空间无法施加 hard constraint</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">根本原因 · 四大架构性缺陷</div>
+          <ul class="bullets">
+            <li><strong>不理解物理世界</strong> — 只在 token 空间做模式拼接</li>
+            <li><strong>没有持久记忆</strong> — 靠 context window 暴力堆栈</li>
+            <li><strong>不会真正推理</strong> — 多步问题靠链式 prompt 兜底</li>
+            <li><strong>不会真正规划</strong> — 只能 sequential decode，无 search/optimize</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>核心论断：</strong>真实世界是<strong>连续、高维、含噪</strong>的。token-based 生成式架构在这种数据上<strong>不是性能差，而是数学上不工作</strong> —— 因为它必须预测每一个像素/采样点，但其中绝大部分（噪声、不可预测扰动）<span class="em">本来就不该被预测</span>。LLM 的成功源自人类已经替它把世界压缩成了 token，<span class="red">这条捷径在视频/传感器/物理过程数据上不存在</span>。
+      </div>
+      <div class="takeaway">
+        当前 NVIDIA-OpenAI-Anthropic 估值体系隐含假设："scale up 文本 = AGI"。如果这个假设破了，<strong>下游推理算力需求结构会重排</strong> —— GPU 需要的是 search-time compute（推理时算力），不是 train-time（训练时）。
+      </div>
+      <div class="new-add">
+        <strong>Vision Prior 必然性：</strong> 人类对世界的理解主要基于<em>视觉输入</em>，文本仅是其压缩投影。LLM 的 Next Token Prediction 已触及天花板、<strong>边际效益递减显著</strong>。世界模型通过引入 Vision Encoder 实现从"<em>模仿学习</em>"到"<em>自主生成与预测</em>"的跨越 —— 不是 LLM 的优化，是范式跃迁。
+      </div>
+      <div class="new-add-v4">
+        <strong>GPT 跃迁的"等价投入边际产出"量化：</strong>
+        <ul>
+          <li><em>GPT-3 → GPT-4o</em>：千万 USD 量级投入，benchmark 提升<strong> 10+ 个点</strong></li>
+          <li><em>GPT-4o → GPT-5 / 5.3 / 5.4</em>：同等投入，提升仅<strong> 1-2 个点</strong></li>
+          <li><strong>2024 年已"崭露头角" — 天花板不是数据是建模范式</strong>。语言侧 language encoder 已见底，视觉侧表征学习还有缺口要走</li>
+        </ul>
+        <strong>Vision 突破时点 (Saining Xie + Ian RAE 论文 · 2025)：</strong> Language model 的等价突破出现在 2023；Vision Encoder 直到 2025 才有 RAE 这种工程级进展。延迟来自两点：① compute 不够 ② Vision Encoder 架构本身仍待打磨 —— 这是<em>industrial AI lab 才能做出来</em>的赛道，因为需要 GPU + TPU 双栈 compute。
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining 原话 · "LLM 是反 Bitter Lesson 的"：</strong>
+        <p class="quote">"我完全不觉得 LLM 是 Bitter Lesson 的成功展示，某种程度上，LLM 是反 Bitter Lesson 的。"</p>
+        <ul>
+          <li><strong>Bitter Lesson 本意</strong>：减少 human knowledge，多用 search + learning</li>
+          <li><strong>语言悖论</strong>：语言是<em>人类极其聪明的产物</em>、有精巧设计 —— 与 Bitter Lesson 相反</li>
+          <li><strong>LLM Scaling Law 有"水分"</strong>：知识压缩 + 世界理解被混合在一起 —— benchmark 要求 retrieve factual knowledge，不需真正理解世界</li>
+          <li><strong>CoT 是阶段性产物</strong>：可能只是文本技巧，"推理步骤可能是事后编造（unfaithful explanations）"</li>
+        </ul>
+        <strong>"语言是鸦片" · 重磅观点：</strong>
+        <p class="quote">"语言其实是一个'毒药'，或者说是一剂'鸦片'。它有用，但它是一个 shortcut。如果你一直吸鸦片就废了；如果你一直拄着拐杖，你就没办法训练大腿的肌肉。"</p>
+        <p class="quote">"我非常担心语言对于视觉的污染。这种污染已经在发生了。"</p>
+        <strong>vs 杨植麟"傻多模态" 的对抗：</strong> 杨植麟担心视觉污染语言；Saining 担心语言污染视觉 —— <em>方向相反</em>。
+      </div>
+      <div class="v6-correct">
+        <strong>对立视角 · Grokking + Scaling Law：</strong>
+        <ul>
+          <li><em>Grokking 现象</em>（Power et al. 2022 原始论文 + 后续 mechanistic interp 研究）—— Transformer 在足够 scale + 训练时间后会从"机械记忆"<strong>突然跃迁</strong>到"低复杂度泛化表征"，自发 develop 算法级行为</li>
+          <li><em>对 LeCun critique 的削弱</em>：LeCun 的隐含前提是"架构不显式支持的能力无法稳定出现"；Grokking 实证<strong>系统性削弱</strong>这个前提 —— 没有显式 planning 模块的 Transformer 也能涌现"算法级"内部表示</li>
+          <li><em>投资 implication</em>：当前多步推理不稳定 ≠ 架构失败，可能只是"<em>scale 还没到 Grokking 临界点</em>" + 训练目标允许 shortcut。问题原则上可在 Foundation Model 层面解决</li>
+          <li><em>Scaling Law 仍在早中期</em>：迄今没有"能力饱和"信号；瓶颈更可能来自<strong>数据 / 能耗 / 训练目标抗 shortcut</strong>，而非 Transformer 架构</li>
+        </ul>
+        <strong>对本报告的修正：</strong> 不应 100% 押"substrate 反 LLM"thesis —— 保留 LLM Scaling 仍 work、AGI 可能从 scale 自然涌现的可能性。<em>真正的非共识不是"二选一"，而是"AMI 是该非共识里的 high-conviction long，但仍要 hedge LLM 路径"</em>。
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Data Insight -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part I · 范式认知 — 3/7</span>
+      </div>
+      <span class="page-num">06 / 27</span>
+    </div>
+    <h1 class="title">最 insightful 的一组数据：<span class="accent">4 岁孩子已比 LLM 见过更多数据</span></h1>
+    <p class="subtitle">这条对比一刀切开了"scaling 文本能否通向 AGI"这个争议</p>
+    <div class="content">
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="card-title">LLM · 文本驱动</div>
+          <div class="big-stat"><span class="num">3 × 10¹³</span><span class="unit">tokens</span></div>
+          <div class="card-body" style="margin-top:8px;">
+            ≈ <strong>9 × 10¹³ bytes</strong> 文本数据<br/>
+            按人 12h/天、250 词/分钟读 → <strong>需要 45 万年</strong><br/>
+            <span style="color:var(--gray)">本质上是人类已经<strong>压缩、抽象后</strong>的低维 token</span>
+          </div>
+        </div>
+        <div class="card navy">
+          <div class="card-title">4 岁人类儿童 · 感官驱动</div>
+          <div class="big-stat"><span class="num gold">1.1 × 10¹⁴</span><span class="unit">bytes</span></div>
+          <div class="card-body" style="margin-top:8px;">
+            16,000 小时清醒 × 200 万根视神经 × 1 byte/秒<br/>
+            <strong>仅相当于 30 分钟 YouTube 上传量</strong><br/>
+            <span style="color:var(--navy);">但已建立完整的物理世界 mental model</span>
+          </div>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>启示：</strong>数据量不是瓶颈 —— <strong>从感官学习的 Self-Supervised 范式</strong>才是。儿童在 9 个月学会"物体永恒性"、12 个月学会"重力/惯性"、14 个月学会"目标导向行动" —— 全部<strong>无标签、无 reward、无监督</strong>，靠的就是大脑天生的<span class="em">预测下一刻世界状态</span>能力。这正是世界模型在做的事情。
+      </div>
+      <div class="takeaway">
+        <strong>视频、传感器、物理过程数据的价值被市场系统性低估</strong>。LLM 厂商竞标网页文本，但下一代 substrate 的训练材料是"真实世界的字节流"。<span class="em">谁先建立 data flywheel + 处理基础设施，谁就有结构性优势</span>。这也是为什么具身智能公司（Tesla / Wayve / Physical Intelligence）的数据资产被市场低估。
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining 原话 · "Download Human"：</strong>
+        <p class="quote">"以前是 download internet 的时代，现在是 download human 的时代。我们要把人类下载下来。"</p>
+        <p class="quote">"一个 4 岁小孩看过的视频，量级比所有训练语言大模型的 token 还要大。视频是全村的希望。"</p>
+        <p class="quote">"YouTube 上 30 分钟的 upload 量就够了。"</p>
+        <strong>感官带宽的真相 (人脑是天然 WM)：</strong>
+        <ul>
+          <li>人感官输入带宽 ≈ <strong>10 亿 bits/秒</strong>（视觉为主）</li>
+          <li>人说话/做事的输出带宽 ≈ <strong>10–100 bits/秒</strong></li>
+          <li>大脑把高带宽信号<em>过滤、压缩</em>成低带宽行为模式 —— <strong>这本身就是 World Model</strong></li>
+        </ul>
+        <strong>LLM 是 strongly supervised learning：</strong> 语言是人类几千年文明 process 后 tokenize 存储的知识，互联网把这些知识 upload —— 表面"自监督"，<em>实质是人类已替模型构造好的 supervision</em>。LLM 始终停留在 Y-Space（监督信息空间），<strong>不足以代表世界全部</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · World Model Definition -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part I · 范式认知 — 4/7</span>
+      </div>
+      <span class="page-num">07 / 27</span>
+    </div>
+    <h1 class="title">什么是<span class="accent">世界模型</span>？一个能砍掉 80% 伪货的定义</h1>
+    <p class="subtitle">行业里一半喊 "World Model" 的玩家用的是错的定义 —— 这影响投资判断</p>
+    <div class="content">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-title">形式定义</div>
+          <div class="card-body">
+            一个<strong>因果模型</strong>，给定：<br/>
+            <span class="em">① 系统的观察 x</span> + <span class="em">② 一个干预/动作 a</span><br/>
+            预测：<span class="em">干预的结果 y</span><br/><br/>
+            <strong style="color:#b03a3a">关键：</strong>不预测 y 的每一个细节（像素），而是在<strong>抽象表征空间</strong>预测 —— 主动忽略噪声和不可预测扰动。
+          </div>
+        </div>
+        <div class="card navy">
+          <div class="card-title">五大能力 · 世界模型驱动的智能系统</div>
+          <ul class="bullets">
+            <li><strong>自监督</strong>学习任何高维连续噪声数据</li>
+            <li><strong>理解</strong>物理世界（物体永恒、重力、因果）</li>
+            <li><strong>推理 + 规划</strong>新任务（"零样本"完成）</li>
+            <li><strong>持久记忆</strong>（事实/工作/情景/程序）</li>
+            <li><strong>可控可安全</strong>（抽象空间施加 guardrail）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight warn">
+        <strong>识别"伪世界模型"的一条 litmus test：</strong>它是不是必须预测<strong>每一个像素</strong>？如果是（Sora、Veo、GAIA、Genie），它本质上还是生成模型 —— <span class="em">能预测 ≠ 能理解</span>。预测像素的成本巨大、且对下游推理无用。<br/>
+        真正的世界模型预测的是<strong>状态的抽象表征</strong>。这是 JEPA 和 generative architecture 的核心分野，决定一家公司是 substrate 还是 product。
+      </div>
+      <div class="takeaway">
+        把 Sora 称为"世界模型"是营销话术 —— 它是高级版 video generator，<strong>不能用于推理、规划或控制</strong>。投资人需要在 DD 时穿透这一层。
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining 形式定义 + 学术系谱：</strong>
+        <ul>
+          <li><strong>1943 · Kenneth Craik</strong>（心理学家）首次提出 World Model 概念 —— 人脑能预测动作的后果，故能指导决策</li>
+          <li><strong>1960-70s · Control Theory</strong>：Model Predictive Control (MPC) —— 探测器送月球的控制系统基础</li>
+          <li><strong>Richard Sutton · Dyna paper</strong>：Reactive policy（system 1）vs Model-based policy（system 2）—— "RL 自己其实是反 pure RL 的，更好的系统是有 World Model 的 planning"</li>
+        </ul>
+        <strong>核心定义浓缩 (Saining 原话)：</strong>
+        <p class="quote">"语言模型是 predict next token；世界模型是基于 your action, predict next state。state 是描述系统所有状态的充分统计量 —— 它保留对未来预测和决策所需的关键信息，同时<em>忽略与任务无关的细节</em>。学习这样的 state 表示，本质上就是 representation learning 的问题。"</p>
+        <strong>层次化表征的飞机类比：</strong>
+        <p class="quote">"我们要造飞机的动力学系统，可以从最 low level 出发去 model 每一个分子的碰撞。但这当然不会 work，是 a totally stupid way。我们做的是在统计的意义上去学习这个问题，所以才有了流体力学，才有了 Navier-Stokes 方程。"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · JEPA vs Generative -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part I · 范式认知 — 5/7</span>
+      </div>
+      <span class="page-num">08 / 27</span>
+    </div>
+    <h1 class="title">技术路径分野：<span class="red">Generative</span> vs <span class="accent">JEPA</span></h1>
+    <p class="subtitle">这是世界模型领域最关键的"分水岭" —— 决定算力效率、能力天花板与商业模式</p>
+    <div class="content">
+      <div class="vs-flow" style="margin-bottom:16px;">
+        <div class="card warn">
+          <div class="card-title red">Generative 路径</div>
+          <div style="font-size:11px; color:var(--gray); margin-bottom:8px; font-family:monospace;">VAE · MAE · LLM · Diffusion · Sora · Veo</div>
+          <ul class="bullets">
+            <li>必须预测<strong>数据的每一个细节</strong>（像素/token）</li>
+            <li>在高维连续数据上：<span class="red">大量算力浪费在不可预测的噪声上</span></li>
+            <li>token-based 在视频/传感器流上<strong>数学上不工作</strong></li>
+            <li>训练目标 = 最小化重建误差（pixel-level）</li>
+          </ul>
+        </div>
+        <div class="vs-divider">VS</div>
+        <div class="card navy">
+          <div class="card-title">JEPA 路径</div>
+          <div style="font-size:11px; color:var(--gray); margin-bottom:8px; font-family:monospace;">DINO · I-JEPA · V-JEPA · VL-JEPA</div>
+          <ul class="bullets">
+            <li>把 x 和 y 都<strong>编码到抽象表征空间</strong>，在表征空间做预测</li>
+            <li><span class="em">天然忽略</span>无关/不可预测细节（噪声、纹理扰动）</li>
+            <li>计算更高效，long-horizon 预测稳定</li>
+            <li>训练目标 = 表征空间预测误差 + 防 collapse</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>一组震撼的实证数据：</strong>把同一个 Diffusion Transformer (DiT) 训练目标从 pixel space 换到 JEPA latent space（论文叫 <span class="em">REPA</span>），训练速度<strong>提升 140×+</strong>。这条路线已经在影响 <strong>FLUX、GDM Nano Banana 图像生成器</strong> —— 也就是说<span class="em">最前沿的生成模型也在悄悄向 JEPA 路线迁移</span>。
+      </div>
+      <div class="v6-uncertain">
+        <strong>"140× 加速"数字需谨慎引用：</strong> REPA 论文 (Yu et al. 2024) 的 acceleration 数据来源于<em>特定 setting</em>（DiT-XL/2 on ImageNet 256×256，training to FID-50K reaches reference checkpoint quality）。在不同模型规模 / 数据集 / training horizon 下，加速比例显著变化。<br/>
+        <strong>"已影响 FLUX / Nano Banana"</strong>是行业 reading，<em>这两家公司没有官方公开承认其训练目标已切换到 REPA 路线</em>。属于业界推断而非证实。请在投资 deck 中注明"likely / based on industry reading"。
+      </div>
+      <div class="takeaway">
+        投资 implication：JEPA 表征空间训练正在变成新一代 foundation model 的"<strong>编译优化</strong>" —— 降低 GPU 训练成本、解锁新模态。这条 trend 对 NVIDIA 是<span class="em">中性偏负面</span>（每 token 训练 FLOPS 下降），对掌握 JEPA know-how 的团队是 <strong>structural alpha</strong>。
+      </div>
+      <div class="new-add">
+        <strong>统一多模态模型 (UMM) · AMI 的更深野心：</strong> JEPA 不只解决"高维数据上的 SSL"，更瞄准 <strong>训练一个既能生成又能理解的统一模型</strong>。核心是 <em>Next State Prediction</em>（预测下一个状态）—— 而非像素重建、也不是单纯的 token decode。这是 substrate 必须具备的能力：<em>预测 → 推理 → 规划 → 控制</em> 在同一个 latent space 闭环。
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · Cognitive Architecture -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part I · 范式认知 — 6/7</span>
+      </div>
+      <span class="page-num">09 / 27</span>
+    </div>
+    <h1 class="title">完整认知架构：<span class="accent">JEPA + World Model + Memory + Planning</span></h1>
+    <p class="subtitle">LeCun 2022 论文 "A Path Towards Autonomous Machine Intelligence" 的工程化蓝图</p>
+    <div class="content">
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 01</div>
+          <div class="pillar-title">JEPA</div>
+          <div class="pillar-body">联合嵌入预测架构 —— 解决"如何在高维连续数据上做 SSL"，是基础块</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 02</div>
+          <div class="pillar-title">Action-Conditioned WM</div>
+          <div class="pillar-body">动作条件预测世界模型 —— 给定状态+动作，预测下一状态的抽象表征</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 03</div>
+          <div class="pillar-title">Persistent Memory</div>
+          <div class="pillar-body">持久记忆 —— 事实/工作/情景/程序四类记忆，超越 context window</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 04</div>
+          <div class="pillar-title">Objective-Driven Inference</div>
+          <div class="pillar-body">通过<strong>搜索与优化</strong>产出动作 —— 不是 sample-decode，而是真正的 plan</div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-title">分层规划 · Hierarchical Planning</div>
+          <div class="card-body">
+            底层做<strong>短时程精细预测</strong>，高层做<strong>长时程粗粒度规划</strong>。例：从 NYU 办公室飞巴黎 —— 高层 Pred 决定"打车去 EWR vs JFK"，低层 Pred 决定"避开障碍走出门"。<span class="em">这是 LLM agent 框架（ReAct/CoT/MCP）做不到的事情。</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Guardrail = 安全的数学化</div>
+          <div class="card-body">
+            搜索动作时，guardrail 是一个<strong>软约束目标函数</strong>，与任务目标一起优化。比 RLHF "对齐" 更可解释、更可证明。对监管/工业部署是<span class="em">关键 unlock</span> —— EU AI Act 高度友好。
+          </div>
+        </div>
+      </div>
+      <div class="new-add">
+        <strong>长期记忆 · Cambridge S 论文 (AMI Labs 路径论支撑)：</strong> 传统 RAG 框架受限于<em>存储空间</em> —— 无法 scale 到 AR 眼镜级别的"全生活流"数据。世界模型通过 <strong>压缩与筛选机制</strong> 实现物理世界长期记忆，是 AR 眼镜 / 机器人 / Physical AI 落地的<em>核心前提</em>。<br/>
+        <strong>因果 vs 统计 (Anthropic 平行探索)：</strong> 当前 WM 仍是统计学 Next State Prediction (1+1≈2)。Anthropic 正在试 <em>Formalized Reasoning</em>（形式化推理）—— 把因果逻辑转成可执行代码 —— 但距离真正的逻辑因果还有距离。这是<strong>判断 substrate 成熟度的下一个里程碑</strong>。
+      </div>
+      <div class="footnote">REF: LeCun 2022 · "A Path Towards Autonomous Machine Intelligence" · openreview.net/forum?id=BZ5a1r-kVsf</div>
+    </div>
+  </section>
+
+  <!-- 10 · Hierarchy -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part I · 范式认知 — 7/7</span>
+      </div>
+      <span class="page-num">10 / 27</span>
+    </div>
+    <h1 class="title">抽象层级：<span class="accent">分层世界模型</span>是长程推理的关键</h1>
+    <p class="subtitle">"Science and modeling are all about finding the right representation at the right level of abstraction"</p>
+    <div class="content">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-title">底层 · 短时程精细预测</div>
+          <ul class="bullets">
+            <li><strong>保留细节</strong> —— 像素/物体/位置</li>
+            <li>预测窗口短（毫秒/秒级）</li>
+            <li>做长程预测时<span class="red">误差累积爆炸</span></li>
+            <li>计算成本随预测窗口指数增长</li>
+          </ul>
+        </div>
+        <div class="card navy">
+          <div class="card-title">高层 · 长时程粗粒度规划</div>
+          <ul class="bullets">
+            <li><strong>抛弃细节</strong> —— 仅保留任务相关变量</li>
+            <li>预测窗口长（分钟/小时/天级）</li>
+            <li>对噪声和扰动鲁棒</li>
+            <li>计算成本可控</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight gold">
+        <strong>为什么这个 insight 重要？</strong>这是 <span class="em">JEPA 的真正杀手锏</span> —— 因为只有抽象表征空间能做<strong>多层级嵌套</strong>。生成式模型在像素空间永远做不到 hierarchical planning（成本爆炸）。这意味着：<strong>真正具身的、长时序的、跨抽象层级的智能 agent，必须建立在 JEPA-like 架构上</strong>。这条逻辑是 substrate 路径论的硬核理论支撑。
+      </div>
+      <div class="takeaway">
+        所有"长视频生成 → 世界模型"的 narrative 在这一关都过不了 —— <strong>它们做不出 hierarchical planning</strong>。这是技术层面识别 substrate vs product 的最快方法。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART II · LANDSCAPE ============ -->
+
+  <!-- 11 · Three tracks -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part II · Landscape — 1/5</span>
+      </div>
+      <span class="page-num">11 / 27</span>
+    </div>
+    <h1 class="title">世界模型 Landscape：<span class="accent">三条赛道分化</span></h1>
+    <p class="subtitle">"World Model" 已成 buzzword，但产品定位、技术路径、商业终局完全不同 —— 投资人必须分清</p>
+    <div class="content">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-title">① 生成式模拟器</div>
+          <div style="font-size:10px; color:var(--gray); margin-bottom:8px; font-family:monospace;">DEEPMIND GENIE · RUNWAY GWM-1<br/>WAYVE GAIA · TESLA</div>
+          <ul class="bullets">
+            <li>训练数据：<strong>视频游戏 / 驾驶视频</strong></li>
+            <li>动作空间窄（相机/导航/简单交互）</li>
+            <li>用途：<strong>合成数据 for policy training</strong></li>
+            <li>不在推理时用 WM 做规划/控制</li>
+            <li><span class="red">代价极高（context brute-forcing）</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">② 生成式接口</div>
+          <div style="font-size:10px; color:var(--gray); margin-bottom:8px; font-family:monospace;">WORLD LABS (MARBLE) · 李飞飞</div>
+          <ul class="bullets">
+            <li>首款产品 Marble：生成 <strong>3D Gaussian Splat 环境</strong></li>
+            <li>面向：<strong>游戏、内容创作者、建筑师、设计师</strong></li>
+            <li>定位：<strong>front-end asset generator</strong></li>
+            <li>本质：高级 3D 生成工具，<span class="red">不是认知 substrate</span></li>
+          </ul>
+        </div>
+        <div class="card navy">
+          <div class="card-title">③ 预测脑（Predictive Brain）★</div>
+          <div style="font-size:10px; color:var(--navy); margin-bottom:8px; font-family:monospace;">AMI LABS · 字节 SEED · 智源 · PHYSICAL INTELLIGENCE</div>
+          <ul class="bullets">
+            <li>学习高维连续观察的<strong>抽象表征</strong>，在其中做预测</li>
+            <li>主动<strong>忽略噪声 / 不可预测细节</strong></li>
+            <li>支持物理理解、推理、规划、持久记忆</li>
+            <li>是<span class="em">LLM/生成式之外的另一种 substrate</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>关键 insight：</strong>① 和 ② 都是<span class="em">把世界模型当"产品"</span>（要么生成视频要么生成 3D），最终竞争 Sora/Midjourney 的市场。<strong>只有 ③ 把世界模型当"基础设施"</strong> —— 它要做的事和 LLM 是同一层，给所有下游 agent / robotics / wearable 提供推理底座。<span class="em">三条赛道的商业 TAM 完全不重叠</span>，但只有 substrate 层能产生 OpenAI 量级公司。
+      </div>
+      <div class="new-add">
+        <strong>行业研究者更细分类法 · 3 类 (LLM 讨论纪要)：</strong>
+        <ul>
+          <li><strong>① 2D 交互</strong> —— Vidu / 直播生成 / 实时视频 chat</li>
+          <li><strong>② 2D → 3D</strong> —— World Labs / Luma / 游戏场景生成</li>
+          <li><em>③ <strong>3D 理解</strong> —— AMI Labs / Physical Intelligence / Physical AI</em></li>
+        </ul>
+        第三类才是真 substrate；本报告 Part II 的"预测脑"赛道在这里被进一步定位 —— <strong>AMI 的难点是把 3D 重建信号 (类 World Labs 输出) 反向用作理解信号</strong>，这是其与生成式接口公司的潜在<em>互补点</em>。
+      </div>
+      <div class="new-add-v4">
+        <strong>3 类范式精确版：</strong>
+        <ul>
+          <li><strong>① 2D 交互生成</strong> —— Veo / Odyssey ML —— input video → output 直播/游戏视频，核心难点是<em>蒸馏出小模型实时生成下一帧</em></li>
+          <li><strong>② 2D → 3D</strong> —— World Labs / Moon Lake —— input video → output 3D 重建，从 gaming/虚拟空间切入</li>
+          <li><strong>③ 2D → 3D + 2D (统一)</strong> —— <em>AMI Labs</em> —— 同时输出 3D 重建 + 视频理解 + next-state prediction，下游对应 AI for Science / robotics / AR</li>
+        </ul>
+        <strong>防混淆 · Recursive (Periodic Labs) 不属于 WM 路径：</strong> Recursive 做的是 <em>LLM-for-chip-design</em>（类似 ChatDrug 做 small molecule），仍是语言模型 + 工具调用，不是 next-state prediction。<strong>Self-Improving LLM Agents</strong> 是上一代叙事；<strong>Self-Improving World Model Agents</strong> 才是 AMI / World Labs 所在的下一代。
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining 亲述三派定义 —— 从"赛道竞争"到"互补共生"的视角校准：</strong>
+        <p class="quote">"世界模型不是技术路线，它是一个目的。不管你在做 LLM 还是 Video Diffusion，所有人都在通往世界模型的道路上。在我们看来大家并没有直接竞争关系。"</p>
+        <ul>
+          <li><strong>① 生成派 · World Simulator</strong> —— Sora / 字节 / Genie / Runway / Luma —— 聚焦"渲染好看视频 + 一致性"</li>
+          <li><strong>② 3D 派 · Spatial Code</strong> —— World Labs (李飞飞) —— 强 3D representation 是"<em>空间的代码</em>"，是 explicit 的 interface，"100% 不会出错"</li>
+          <li><strong>③ Predictive Brain</strong> —— <em>AMI</em> —— "怎么样去提升智能本身"</li>
+        </ul>
+        <strong>对 World Labs 的 Saining 原话评价：</strong>
+        <p class="quote">"我们是两条非常互补的技术路线。"</p>
+        — 与 v4"A→B→C vs A+B=C"的 framing 互补：哲学上不同终点，技术上互补。<em>不是你死我活</em>。
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · Comparison Table -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part II · Landscape — 2/5</span>
+      </div>
+      <span class="page-num">12 / 27</span>
+    </div>
+    <h1 class="title">横向对比：<span class="accent">六维矩阵</span>看清不同范式定位</h1>
+    <p class="subtitle">同样喊 "World Model"，技术与商业属性差异巨大 —— 这张表是 DD 的核心 cheat sheet</p>
+    <div class="content">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th style="width:16%">维度</th>
+            <th>LLM (OpenAI/Anthropic)</th>
+            <th>生成式模拟器 (Tesla/Genie)</th>
+            <th>生成式接口 (World Labs)</th>
+            <th style="background:rgba(29,58,110,0.08); color:var(--navy);">预测脑 (AMI/Seed/Physical Intel.)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">数据类型</td>
+            <td>离散 token（文本）</td>
+            <td>视频（游戏/驾驶）</td>
+            <td>图像 / 3D</td>
+            <td>高维连续多模态</td>
+          </tr>
+          <tr>
+            <td class="col-name">预测空间</td>
+            <td>token</td>
+            <td>pixel / latent video</td>
+            <td>pixel / 3D splat</td>
+            <td><span class="pill">抽象表征</span></td>
+          </tr>
+          <tr>
+            <td class="col-name">推理时使用 WM</td>
+            <td><span class="pill gray">N/A</span></td>
+            <td><span class="pill red">否</span> 仅生成数据</td>
+            <td><span class="pill red">否</span> 一次性出资产</td>
+            <td><span class="pill">是 · 闭环规划</span></td>
+          </tr>
+          <tr>
+            <td class="col-name">持久记忆</td>
+            <td>context window</td>
+            <td>无</td>
+            <td>无</td>
+            <td><span class="pill">原生四类记忆</span></td>
+          </tr>
+          <tr>
+            <td class="col-name">规划能力</td>
+            <td>无（只是 decode）</td>
+            <td>无</td>
+            <td>无</td>
+            <td><span class="pill">分层 + 搜索优化</span></td>
+          </tr>
+          <tr>
+            <td class="col-name">可控/安全</td>
+            <td>RLHF 对齐</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="pill">显式 guardrail 函数</span></td>
+          </tr>
+          <tr class="highlight">
+            <td class="col-name">商业定位</td>
+            <td>对话/编程 substrate</td>
+            <td>仿真数据厂</td>
+            <td>3D 资产工具</td>
+            <td><strong>下一代通用智能 substrate</strong></td>
+          </tr>
+          <tr>
+            <td class="col-name">下游 TAM</td>
+            <td>~ $300B+（已被定价）</td>
+            <td>~ $20B（利基）</td>
+            <td>~ $50B（创意工具）</td>
+            <td><strong style="color:var(--gold);">制造+机器人+可穿戴+企业自动化（待重估）</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="takeaway" style="margin-top:14px;">
+        <strong>核心差异：</strong>三条线<strong>商业 TAM 不重叠</strong>。预测脑唯一直接对标 LLM 的 substrate 位 —— 这意味着<strong>要么成为下一个 OpenAI 量级，要么失败</strong>。下行被 talent/IP 收购托底，上行是 100B 量级。
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · Global player map -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part II · Landscape — 3/5</span>
+      </div>
+      <span class="page-num">13 / 27</span>
+    </div>
+    <h1 class="title">全球玩家地图：<span class="accent">中美欧三极</span></h1>
+    <p class="subtitle">按"路径定位 × 地理"两轴梳理 —— 投资可达性与稀缺性一目了然</p>
+    <div class="content">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="player-region">
+          <div class="region-title">★ 预测脑 · Substrate</div>
+          <div class="player-row"><span class="player-name">AMI Labs</span><span class="player-tag">EU/US · LeCun · ★★★★★</span></div>
+          <div class="player-row"><span class="player-name">字节 Seed</span><span class="player-tag">CN · Min Lin/张一鸣 · ★★★★</span></div>
+          <div class="player-row"><span class="player-name">智源研究院</span><span class="player-tag">CN · 非营利 · ★★★</span></div>
+          <div class="player-row"><span class="player-name">Physical Intelligence</span><span class="player-tag">US · 机器人 · ★★★★</span></div>
+          <div class="player-row"><span class="player-name">Meta FAIR (剩余)</span><span class="player-tag">US · 内嵌大厂 · ★★★</span></div>
+          <div class="player-row"><span class="player-name">DeepMind (内部)</span><span class="player-tag">UK · 内嵌大厂 · ★★★★</span></div>
+          <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--gray);">★ 投资可达：仅 AMI Labs / Physical Intel. 在外部融资</div>
+        </div>
+        <div class="player-region">
+          <div class="region-title">生成式模拟器</div>
+          <div class="player-row"><span class="player-name">Tesla</span><span class="player-tag">US · 上市 · 自驾</span></div>
+          <div class="player-row"><span class="player-name">Wayve</span><span class="player-tag">UK · 自驾</span></div>
+          <div class="player-row"><span class="player-name">Runway (GWM-1)</span><span class="player-tag">US · 上市预备</span></div>
+          <div class="player-row"><span class="player-name">DeepMind (Genie)</span><span class="player-tag">UK · 内嵌大厂</span></div>
+          <div class="player-row"><span class="player-name">商汤绝影</span><span class="player-tag">CN · 上市</span></div>
+          <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--gray);">已商业化、估值已经跑过头、上行空间有限</div>
+        </div>
+        <div class="player-region">
+          <div class="region-title">生成式接口</div>
+          <div class="player-row"><span class="player-name">World Labs (Marble)</span><span class="player-tag">US · 李飞飞 · 23 亿$</span></div>
+          <div class="player-row"><span class="player-name">Luma AI</span><span class="player-tag">US · 视频 3D</span></div>
+          <div class="player-row"><span class="player-name">Decart</span><span class="player-tag">IL · 实时游戏生成</span></div>
+          <div class="player-row"><span class="player-name">生数科技 / 智象未来</span><span class="player-tag">CN · 视频生成</span></div>
+          <div class="player-row"><span class="player-name">Sora / Veo</span><span class="player-tag">US · 巨头内嵌</span></div>
+          <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--gray);">竞争已激烈，最终被 OpenAI/GDM 内化压缩</div>
+        </div>
+      </div>
+      <div class="highlight gold">
+        <strong>稀缺性结论：</strong>预测脑路径全球只有<strong>不到 6 家纯种公司</strong>，且大部分在大厂内嵌（Meta FAIR / DeepMind）。<span class="em">真正可外部投资且具备纯种 thesis 的标的只有 AMI Labs 与 Physical Intelligence 两家</span> —— 前者 horizontal substrate，后者垂直机器人。这是结构性稀缺性。
+      </div>
+      <div class="v6-correct">
+        <strong>对 mapping 的修正：</strong> 上图把 <em>DeepMind (Genie)</em> 列入"生成式模拟器"赛道<strong>不准确</strong> —— DeepMind 同时跑着 Dreamer / MuZero 这条 substrate 路线（30 年研究脉络），且 Genie 3 (Aug 2025) 已显示 minutes-level 一致性 + 物理近似建模。<br/>
+        <strong>正确分类</strong>：DeepMind 属于<em>双线玩家 (substrate + 生成式)</em>，应在第 22-24 页（V6 新增 Google 章节）单独评估。这<em>不削弱</em>"AMI 是外部可投 pure-play substrate"的稀缺性 —— DM 不会 spinoff，AMI 仍是唯一公开融资的 substrate option。
+      </div>
+      <div class="takeaway">
+        国内布局观察：<strong>字节 Seed</strong> 已开始悄悄重组朝 substrate 方向（Min Lin 系出走 AMI 是信号）；<strong>智源研究院</strong> 学术导向但有 substrate 潜力；其他国内玩家多在视频生成赛道，需谨慎区分。
+      </div>
+      <div class="new-add-v4">
+        <strong>大厂世界模型布局 deep dive — 6 家关键玩家拆解：</strong>
+        <ul>
+          <li><em>Anthropic</em> —— 内有 Vision Lab，但服务 <strong>Coding 主线</strong>（对标国内 Kimi）；headroom 仍大，short-term 不抢 WM 赛道</li>
+          <li><em>OpenAI</em> —— 真正的 AMI 直接对手是 <strong>OpenAI Robotics Team</strong>（Aditya 系）；当前路径偏硬件先行（录音笔 / 脖挂项链），长期才上 substrate；<strong>AMI co-founder = Sora lead，已知如何避开战略冲突</strong></li>
+          <li><em>Gemini / Google</em> —— Apple 大单后转向 <strong>phone grounding</strong>；Veo 团队主推蒸馏小模型做直播生成；TPU-native 视频原生模型</li>
+          <li><em>Meta (LLaMA)</em> —— 战略锚定：内部取代 IG/FB 推荐系统 + 增强已有软件 ARR；<strong>不深押 WM —— 解释了 FAIR 近期人员动荡</strong></li>
+          <li><em>X.AI</em> —— 主线 <strong>Formalized Reasoning</strong>（把理解→可执行代码）；视觉团队帮 Tesla Autopilot</li>
+          <li><em>自动驾驶 (Waymo / 文远 / Pony / 特斯拉)</em> —— WM 用于 <strong>AVOID 障碍</strong>（避开），不是 <strong>EMBRACE 物体</strong>（拥抱）；与 Physical AI 范式根本不同</li>
+        </ul>
+        <strong>结论：</strong> 大厂结构性盲区真实存在 —— 各自的政治 + 收益重心绑定现金牛，<em>没有一家 all-in WM substrate</em>。最直接对手是 OpenAI Robotics，但已被 AMI 团队 mapping。
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · Why predictive brain wins -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part II · Landscape — 4/5</span>
+      </div>
+      <span class="page-num">14 / 27</span>
+    </div>
+    <h1 class="title">为什么"<span class="accent">预测脑</span>"路径胜出？三个结构性论据</h1>
+    <p class="subtitle">不是个人偏好，是技术架构的内在 fit —— 这条逻辑链是整份报告的核心</p>
+    <div class="content">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-title">论据 1 · 数据可达性</div>
+          <div class="card-body">
+            真实世界数据 ≫ 文本数据。但只有<strong>抽象表征空间</strong>的预测能从噪声中提取信号。生成式架构在视频/传感器流上 token 化即失败。<br/><br/>
+            <span class="em">只有 JEPA 路线才能从"4 岁孩子见过的字节流"中学习。</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">论据 2 · 算力效率</div>
+          <div class="card-body">
+            REPA 已证明：JEPA 表征空间训练 = <span class="em">140× 速度提升</span> on DiT。<br/>
+            在视频/传感器规模数据上，这不是优化 —— 是从"<strong>不可行</strong>"变成"<strong>可行</strong>"。<br/><br/>
+            生成式架构需要的算力 scale 不出来。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">论据 3 · 下游能力</div>
+          <div class="card-body">
+            生成式架构出了模型只能<strong>采样</strong>。预测脑出了模型可以：<br/>
+            • 推理（链式 forward）<br/>
+            • 规划（搜索 + guardrail）<br/>
+            • 记忆（associative）<br/>
+            • 控制（实时闭环）<br/>
+            <span class="em">是 substrate 而非 product。</span>
+          </div>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>关键反直觉判断：</strong>市场上"长视频生成 → 世界模型"的故事讲得最响 —— 但<strong>那条路上跑的人越多，越说明走错了方向</strong>。视频生成的商业终局是 Sora/Veo（被 OpenAI/GDM 内化）。<span class="em">真正稀缺的、真正具备 substrate 属性的，是把世界模型做成"预测脑"</span> —— 这条路上几乎没有竞争者，因为它太"研究"、太长周期、太需要顶级科学家做架构判断。
+      </div>
+      <div class="takeaway">
+        典型的"<strong>非共识但正确</strong>"的投资形态：技术上明显更优，市场上反而冷门，因为 narrative 不性感、demo 不出片。<span class="em">这种 setup 历史上经常产生 outsized returns</span>。
+      </div>
+      <div class="new-add">
+        <strong>大厂结构性盲区 · 12–18 个月窗口：</strong> OpenAI / Google 因<em>内部政治 + 战略重心</em>（Coding、推荐系统、通用 LLM 占主流资源）存在 substrate 层<strong>结构性盲区</strong>，给 substrate 创业公司留下 <strong>12–18 个月窗口期</strong>。<br/>
+        <strong>关键前瞻信号：</strong> 创始人能否吸引顶级人才 —— 譬如能否挖到 <em>OpenAI Robotics 团队成员</em>、<em>DeepMind WM 组核心</em>、<em>FAIR JEPA team 整建制</em>。AMI 已完成最后一项，是窗口期内最早跑出的 signal。
+      </div>
+      <div class="v6-uncertain">
+        <strong>"12-18 个月窗口期"是估算不是事实：</strong> 该数字来自 v4 LLM 研究者讨论，属<em>定性判断</em>而非可量化指标。Genie 3 (Aug 2025) 的发布节奏说明 DM 在 substrate 路径上比预期更激进 —— 实际窗口可能<em>显著短于 12-18 个月</em>。建议作为定性参考而非 hard timeline，跟踪 Genie 4 / Gemini Robotics 商业部署节奏作为校准。
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining 亲述 · AI 价值链的资源配置已与 researcher 的判断脱钩：</strong>
+        <p class="quote">"AI 行业有一个巨大的 value chain。最上层是 Bitter Lesson、AGI、LLM 这样的叙事 —— 这些叙事定义了 benchmark —— 因为你要打榜，benchmark 定义了 resource allocation。资源分配决定了，这件事儿已经跟 researcher 觉得什么是对、什么是错有一点脱离了。"</p>
+        <strong>具体例子 · Video Understanding 没人做：</strong>
+        <p class="quote">"很有意思的现象是 —— 不是没有人愿意做，也不是没有人有能力做。但这些 researcher，不管在哪一个公司，无一例外被发配给了做视频生成模型的 video captioning 团队。因为这是唯一一个可以间接参与到价值链条的职位。"</p>
+        <strong>核心论断：</strong>
+        <p class="quote">"在这样的有限游戏下，每个公司都似乎失去了定义问题的能力。"</p>
+        <strong>这是 AMI 存在的根本理由：</strong> 把"<em>定义问题的能力</em>"从大厂抢回来 —— 这是 v4"大厂盲区"的更深层解释。
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 · Use cases / TAM -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part II · Landscape — 5/5</span>
+      </div>
+      <span class="page-num">15 / 27</span>
+    </div>
+    <h1 class="title">应用场景与 TAM：<span class="accent">下游市场比 LLM 大一个数量级</span></h1>
+    <p class="subtitle">"凡是涉及高维连续物理过程"的领域都是预测脑的潜在主场 —— 这部分 TAM 当前未被 AI 化</p>
+    <div class="content">
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-title">智能制造</div>
+          <div class="card-body" style="font-size:12px;">
+            波音 A380 一架有 25,000 个传感器，每秒采样数千次。涡扇发动机 1,000+ 传感器。<br/><br/>
+            <strong>从多传感器流学习因果模型</strong>，做异常检测、预测性维护、故障溯因。<br/><br/>
+            <span class="em">LLM 完全无法处理。</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">AI 可穿戴</div>
+          <div class="card-body" style="font-size:12px;">
+            智能眼镜的核心瓶颈不是显示，是<strong>实时多模态理解 + 持久上下文</strong>。<br/><br/>
+            预测脑路线已做出 demo："做派皮"、"做番茄炒蛋"实时步骤追踪。<br/><br/>
+            Meta Ray-Ban 是天然合作方。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">通用机器人</div>
+          <div class="card-body" style="font-size:12px;">
+            机器人需要的不是更长 prompt，是<strong>真正的物理理解和长时序规划</strong>。<br/><br/>
+            V-JEPA 2-AC、DINO-WM、Navigation WM 已展示<span class="em">零样本规划</span>能力。<br/><br/>
+            对标：1X、Figure、宇树、智元。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">企业自动化</div>
+          <div class="card-body" style="font-size:12px;">
+            企业流程里的"非语言"部分：屏幕状态理解、视觉 agent、跨应用工作流。<br/><br/>
+            预测脑可以<strong>"看着屏幕规划下一步"</strong>—— 不是靠 prompt 拼接。<br/><br/>
+            Anthropic Computer Use 的进化版。
+          </div>
+        </div>
+      </div>
+      <div class="highlight gold">
+        <strong>TAM 的隐藏维度：</strong>当前主流 AI 投资都假设"下一代 AI 价值都在文本/语言交互里"。但<span class="em">人类经济活动中文本只占 5%-10%</span> —— 制造、物流、医疗操作、家政、农业、能源、交通……都是连续物理过程。如果世界模型 substrate 起来，<strong>这部分 TAM 第一次被 AI 化</strong>。<br/>
+        粗估：仅"智能制造 + 通用机器人 + AI 可穿戴"三项中期 TAM ≈ $1.5T+，是 LLM TAM 的 3-5 倍。
+      </div>
+      <div class="new-add">
+        <strong>AI for Science · 湿实验自动化：</strong> 世界模型在药物研发的<em>颠覆性场景</em> ——
+        <ul>
+          <li>不仅筛选分子式，更通过 <strong>视觉捕捉实验细节 + 指挥机械臂 24h 无休执行湿实验</strong></li>
+          <li>实验次数从 <strong>100 次降至 10 次</strong> —— 数量级降本</li>
+          <li>替代人类执行 <em>高毒性 / 高风险</em> 实验，绕开制药行业人力监管瓶颈</li>
+        </ul>
+        这是 AMI Labs 服务 <strong>startup 而非大厂</strong> 的差异化场景 —— 大厂不会下场打湿实验，但 substrate 模型授权 + biotech 初创合作可批量复制。Healthcare/Causal Reasoning 的具体落地形态。
+      </div>
+      <div class="new-add-v4">
+        <strong>AI for Science 纵深演进路径：</strong>
+        <ul>
+          <li><em>2023 ChatDrug 论文 (Caltech kima 实验室)</em>：GPT 已能在 knowledge cutoff 后 predict 出新分子式，正确率非常高 —— <strong>干实验 (in silico) 不是瓶颈</strong></li>
+          <li><em>真正瓶颈 = 湿实验 (wet lab)</em>：水溶性、稳定性、活性、毒性测试 —— 必须实验出真知</li>
+          <li><em>WM 的角色</em>：先做 <strong>procedure 助手</strong>（参考 Princeton 王梦迪 LABos 工作），再升级到机械臂全自动 —— 类比"培养科研人员从打下手开始"</li>
+          <li><em>对标信号</em>：<strong>Pfizer 近期 M&A deal</strong> 已 validate AI-for-Science 方向 —— 已是 LP 共识，但 substrate 层（WM API）尚未定价</li>
+        </ul>
+        <strong>"0 到 1"vs"降本增效"：</strong> 机械臂湿实验不是降本 —— 是<em>从 0 到 1</em>（人不敢做的高毒性实验，机器可做），这是 disruptive 而非 incremental 的价值。
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining 亲述 · 两个核心出口：</strong>
+        <p class="quote">"世界模型的出口很多，短期内有两个。"</p>
+        <ul>
+          <li><strong>① AI Glasses (智能眼镜) · always-on personal assistant</strong>
+            <p class="quote">"它得是一个 always-on 的 device。就像 Whoop、Oura 类似可穿戴设备一样，一直在监控你的体征。如果眼镜能 always on 看到我们所能看到的一切，它能指导运动员的动作，或者给养老院的老人提供智能健康建议 —— 这是现有基于 LLM 的多模态做不到的。"</p>
+          </li>
+          <li><strong>② Robotics · "通过不做机器人的方式去解决机器人问题"</strong>
+            <p class="quote">"机器人是一个很好的 downstream application，任何上游的演进它都能从中受益。LLM 出来了就有 VLA，视频生成模型出来了就有了 WAM，但已有的预训练范式都没办法真正解决问题。"</p>
+            <p class="quote">"我最想做到的事情是通过'不做机器人'的方式去解决机器人问题。"</p>
+          </li>
+        </ul>
+        <strong>反对人类自大 · Sutton 的松鼠：</strong>
+        <p class="quote">"Richard Sutton 说：如果你觉得 IMO 金牌、上火星很难，那你就这么觉得吧，我不这么觉得。我觉得打造出一只松鼠的智能，才是真正难的问题。"</p>
+        <p class="quote">"一个 12 岁的孩子能承担几乎所有家务，但现在没有任何机器人能做到。"</p>
+        <strong>"预训练下半场" thesis：</strong> 当前 robot 创业公司资源都投在 hardware Scaling Law (买更多机器人去 deploy)；<strong>没有人在做"机器人大脑"的预训练 —— 这是 AMI 的差异化定位</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART III · CASE STUDY: AMI LABS ============ -->
+
+  <!-- 16 · AMI position -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part III · 案例研究 AMI Labs — 1/3</span>
+      </div>
+      <span class="page-num">16 / 27</span>
+    </div>
+    <h1 class="title">AMI Labs：<span class="accent">JEPA 路线的纯种龙头</span></h1>
+    <p class="subtitle">不只是世界模型公司 —— 是<strong>定义了"世界模型"这套概念体系本身的人</strong>把过去 10 年 FAIR 验证过的方法论独立出来商业化</p>
+    <div class="content">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card navy">
+          <div class="card-title">使命</div>
+          <div class="card-body">
+            <strong>"Become the main provider of intelligent systems worldwide"</strong><br/><br/>
+            构建第一个面向<strong>商业场景</strong>的 Foundational World Model：在制造、AI 可穿戴、通用机器人、企业自动化中提供"理解—记忆—预测—行动"的统一底座。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">差异化定位（vs 行业）</div>
+          <ul class="bullets">
+            <li>唯一以<strong>"Predictive Brain"</strong>为论点的纯种公司</li>
+            <li>核心 IP <strong>JEPA / DINO 系列</strong>—— 已开源、被全球数百团队 fork</li>
+            <li>已影响 <strong>FLUX / GDM Nano Banana / Sora 类</strong>系统</li>
+            <li>团队覆盖 <strong>Paris-NYC-Montreal-Singapore</strong> 四极</li>
+            <li>不与 OpenAI/Anthropic 在 LLM 上竞争 —— <strong>抢的是 LLM 之后的 substrate 位</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight warn">
+        <strong>"派系出走"的叙事价值：</strong>AMI 核心人物 LeCun、Saining Xie、Mike Rabbat、Pascale Fung、ex-FAIR JEPA team……都在 Meta 做这件事，为什么独立？<br/>
+        — 答：Meta Superintelligence Lab 是 LLM-centric。<strong>LeCun 长期与扎克伯格在路线上分歧</strong>。AMI 本质是 LeCun 派系把"世界模型即 AGI 路径"这个 thesis 拉出来独立定价的载体。<span class="em">这种"派系出走"在 OpenAI→Anthropic、xAI、SSI 都发生过 —— 历史上估值升幅 5×–20×</span>。
+      </div>
+      <div class="new-add">
+        <strong>Non-Consensus Positioning · 三条具象原则：</strong>
+        <ul>
+          <li>① <em>Avoids direct competition in chatbots / generative AI</em> —— 不抢 OpenAI 现金牛</li>
+          <li>② <em>Self-supervised learning from video and perception</em> —— 数据来源是真实世界字节流，不是抓网页</li>
+          <li>③ <em>Prediction over generation</em> —— 不做漂亮 demo，做 inference-loop substrate</li>
+        </ul>
+        <strong>战略定位类比：</strong> Memo 把 AMI 比作 <em>Early DeepMind / OpenAI pre-ChatGPT 时期</em> —— 都是先有 thesis、再有产品。如果 thesis 对，是 category-defining 公司；如果错，是 talent acquisition 收购托底。
+      </div>
+      <div class="new-add-v4">
+        <strong>Saining Xie 的 pivot 推理 · 一年前亲述：</strong> 为什么选 AMI 而非 World Labs？
+        <ul>
+          <li><em>World Labs 路径</em>：短期 headroom 清晰但天花板是<strong>游戏</strong>（≈ Adobe），且赛道极度拥挤 —— Veo / Odyssey / Moon Lake / Sora 都在做；美国本土公司难 break 进其他地区 gaming industry</li>
+          <li><em>AMI 路径</em>：target <strong>AI for Science startups</strong> —— 这些 biotech 必须调用 WM API，无法自训；market cap 之和巨大；竞争密度远低于游戏</li>
+          <li><strong>Pfizer M&A deal</strong> 已验证 AI for Science 方向热度</li>
+        </ul>
+        <strong>技术路径 framing · A+B=C vs A→B→C：</strong>
+        <ul>
+          <li><em>World Labs</em>：<code>A → B → C</code>（video → 3D → 文字理解，分步走）</li>
+          <li><em>AMI Labs</em>：<code>A + B = C</code>（video + 3D reconstruction → 同时输出生成 + 理解 + next-state prediction，<strong>统一模型 UMM</strong>）</li>
+          <li>两条路最终收敛，切入方法不同 —— AMI 内部已有 3D Reconstruction for Understanding 团队</li>
+        </ul>
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining 亲述 · "反向 OpenAI" 战略：</strong>
+        <p class="quote">"我们想要 build 一个'反向的 OpenAI'。"</p>
+        <ul>
+          <li><strong>正向 OpenAI</strong>：互联网作为数据发源地 → download → train GPT → push to market</li>
+          <li><strong>反向 OpenAI</strong>：数据没法直接 download → 走更艰辛的路 → <em>注定无法独行</em></li>
+        </ul>
+        <p class="quote">"The world needs World Models. World Models need the world."</p>
+        <strong>Mastercard vs Visa 联盟类比：</strong>
+        <p class="quote">"BOA 创立 Visa 信用卡赚得盆满钵满。其他银行打不过，就把所有 local bank 组织起来变成联盟，推出 Mastercard 反击。AMI 在某种意义上有相似之处 —— World Model 是挺不一样的 narrative，叙事逻辑更加 decentralized、更分布式，也天然 resist 某种垄断和霸权。"</p>
+        <strong>不在硅谷设总部的明确表态：</strong>
+        <p class="quote">"Silicon Valley is very LLM-pilled —— 已经深陷于 LLM，完全被它催眠了。但这件事情不会持续很久。被催眠的人总有醒来的一刻。"</p>
+        <strong>Underdog 自我定位：</strong>
+        <p class="quote">"我们没有含着金汤匙，是一个'草根联盟'的创业模式。Yann 不是众星捧月的英雄，他是一个坚守自己的人。我们是一个 underdog，在某种行业的压迫下生存的公司。"</p>
+        <p class="quote">"在硅谷大部分人不相信我们；在世界其他地方大部分人相信我们。但没关系，让我们走着瞧。这条路我现在已经 all-in 了，你跟不跟？"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 · Tech evidence -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part III · 案例研究 AMI Labs — 2/3</span>
+      </div>
+      <span class="page-num">17 / 27</span>
+    </div>
+    <h1 class="title">技术证据：<span class="accent">已落地的开源 IP 资产</span></h1>
+    <p class="subtitle">不是 PPT 公司 —— 团队成员的工作正在 driving 当今最强生成模型的实现</p>
+    <div class="content">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-title">DINOv3</div>
+          <div class="card-body" style="font-size:12px;">
+            <strong>世界最强通用图像表征系统</strong>，完全自监督。<br/>
+            GitHub: <span class="em">8.6k stars · 600 forks</span><br/>
+            被全球数百团队使用。在 segmentation/depth/video tracking/fine-grained classification 全面 SOTA。
+            <div class="v6-uncertain" style="margin-top:6px; font-size:10px;">
+              <strong>star/fork 具体数字</strong>来自 v2 deck 制作时点的快照，未持续更新；"被数百团队使用"是行业 reading 而非 GitHub Insights 直读数据。请在投资 deck 中注明"as of [date]"。
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">V-JEPA 2</div>
+          <div class="card-body" style="font-size:12px;">
+            <strong>世界最强视频表征学习系统</strong>，1M 小时无标注视频训练。<br/>
+            浮现"<span class="em">直觉物理理解</span>"—— Garrido 2025 论文证明。<br/>
+            EK100/SSv2/Diving48/MVP/TempCompass 全面 SOTA。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">REPA</div>
+          <div class="card-body" style="font-size:12px;">
+            把 DiT 训练目标搬到 JEPA latent space → <span class="em">速度提升 140×+</span>。<br/>
+            <strong>已影响 FLUX 和 GDM Nano Banana 图像生成器</strong>。<br/>
+            是 "JEPA 对生成式有用" 的 hard evidence。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">VL-JEPA / VLWM</div>
+          <div class="card-body" style="font-size:12px;">
+            视觉-语言世界模型，做<strong>程序性规划与状态追踪</strong>。<br/>
+            智能眼镜场景：实时追踪用户做"派皮"、"番茄炒蛋"过程，预判下一步。<br/>
+            ICLR 2026 投稿中。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">DINO-WM / DINO-World</div>
+          <div class="card-body" style="font-size:12px;">
+            基于 DINO 表征的世界模型，用于<strong>机器人规划</strong>（zero-shot 从初始状态导航到目标状态）。<br/>
+            Navigation World Model 拿 <span class="em">CVPR 2025 Best Paper Honorable Mention</span>。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Cambrian</div>
+          <div class="card-body" style="font-size:12px;">
+            多模态 LLM vision-centric 路线。提出 "<strong>Spatial Supersensing</strong>" 分类法。<br/>
+            视频空间推理任务上 <span class="em">超过 Gemini 2.5</span>。<br/>
+            "Think with Image" 灵感原型 → OpenAI 已采纳。
+          </div>
+        </div>
+      </div>
+      <div class="takeaway">
+        <strong>早期投资里最强的 signal 之一：</strong>团队 IP 已经在 driving 全行业最贵的产品（Sora / FLUX / Nano Banana / OpenAI Think with Image）。<span class="em">当上游研究者独立出来商业化时，估值上行 dynamic 是非线性的</span>。
+      </div>
+      <div class="new-add">
+        <strong>硬件栈差异 · TPU 受益逻辑：</strong> World Model 处理视频帧 (<em>Image Token</em>)，输入长度比 LLM 大<strong>数十倍</strong> —— TPU 在长序列输入 / 流式推理上比 GPU 更具优势。<br/>
+        投资 implication：① 这解释了 AMI 为何把 Singapore (infra) 作为核心据点之一；② 对 <strong>Google TPU 估值</strong> 是潜在 tailwind；③ 推理芯片格局将更碎片化（不再 NVIDIA 一家通吃）。
+      </div>
+      <div class="new-add-v4">
+        <strong>行业 milestone 跟踪关键词：</strong>
+        <ul>
+          <li><em>VGGT</em> · CVPR 2025 Best Paper · Feb 2025 —— 解决"video → 3D"范式，<strong>催化 World Labs 当前轮次</strong>（World Labs 的 research breakthrough 已发生）</li>
+          <li><em>Cambrian-S</em> · Saining 实验室 · Feb 2025 —— AMI 主推；提出"长期记忆"survey，下一步要做 follow-up（<strong>这是 AMI 的下一个核心 paper 节点</strong>）</li>
+          <li><em>MetaMorph / MetaQuery</em> —— UMM (Unified Multi-Model) 关键词，generation + understanding 互为因果的 loss 设计</li>
+          <li><em>RAE</em> · 2025 —— Vision Encoder 工程化突破（类比 LLM 2023 的等价 breakthrough）</li>
+        </ul>
+        <strong>跟踪建议：</strong> 直接 watch arXiv 上 UMM / Spatial Supersensing / V-JEPA-AC 关键词的最新 paper —— 比追融资新闻更早 indicate 谁在赢。
+      </div>
+      <div class="new-add-v4">
+        <strong>真实数据稀缺性：</strong>
+        <ul>
+          <li><em>World Labs 数据采集成本高</em>：需要专业团队对同一空间做 3D 点云构造，团队人在哪决定数据采成什么结构；偏 indoor 可控场景</li>
+          <li><em>AMI 数据成本低</em>：<strong>YouTube 视频 + API call 海量获取</strong>，欢迎杂乱真实世界数据 —— 杂乱反而 benchmark 提升显著（实证）</li>
+          <li><strong>"高频量化"类比</strong>：杂乱真实数据 → 模型能理解的优化数据 = 类比量化基金的数据优化路径，AMI 的这条数据 moat 长期可建立</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 · Basic info -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part III · 案例研究 AMI Labs — 3/3</span>
+      </div>
+      <span class="page-num">18 / 27</span>
+    </div>
+    <h1 class="title">Basic Info：<span class="accent">团队 · 融资 · 全球分工</span></h1>
+    <p class="subtitle">一页搞定背景信息</p>
+    <div class="content" style="gap:14px;">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">核心团队</div>
+          <div class="card-body" style="font-size:12px; line-height:1.7;">
+            <strong>Yann LeCun</strong> · Chairman · NYU · ex-Meta Chief AI Scientist · <span style="color:var(--gold);">图灵奖</span><br/>
+            <strong>Alex LeBrun</strong> · CEO · Nabla 创始人 · ex-Wit.ai (FB 收购)<br/>
+            <strong>Saining Xie</strong> · CSO · NYU · ex-GDM · <span class="em">DiT 一作</span>（Sora/FLUX 底层架构）<br/>
+            <strong>Mike Rabbat</strong> · VP World Models · ex-Meta FAIR · I-JEPA / V-JEPA 主理<br/>
+            <strong>Pascale Fung</strong> · CRIO · HKUST · ex-Meta · 多模态<br/>
+            <strong>Min Lin</strong> · MoTS / SG Head · ex-Sea AI Lab Head of Research <span class="v6-uncertain" style="display:inline-block; padding:0 6px; font-size:9px; line-height:1.3; margin:0;">"ex-xAI SG 候选"标签未公开核实，谨慎引用</span><br/>
+            <span style="color:#c0392b; font-weight:600;">▸ Laurent Solly · COO · ex-VP Meta Europe（商业化 + 欧洲监管 lead）<span style="background:#c0392b;color:#fff;padding:1px 4px;border-radius:2px;font-family:monospace;font-size:8px;letter-spacing:1px;margin-left:4px;">v3</span></span><br/><br/>
+            <strong style="color:var(--gold);">+ 25 人技术团队</strong>：来自 OpenAI / Google DeepMind / Meta Superintelligence Lab / xAI / ByteDance Seed
+          </div>
+        </div>
+        <div class="card warm">
+          <div class="card-title gold">融资</div>
+          <div class="card-body" style="font-size:12px;">
+            <div class="big-stat" style="margin-bottom:10px;"><span class="num gold">€500M</span><span class="unit">本轮</span></div>
+            <strong>用途三大里程碑：</strong><br/>
+            ① <strong>Infra & Data</strong>：架构-系统协同设计 + 流式推理 + 数据流水线（100M+ 视频，十亿参数模型）<br/>
+            ② <strong>Scientific</strong>：固化 WM 架构方法论，发布旗舰 <span class="em">AMI Video</span> 模型<br/>
+            ③ <strong>Industrial Partnerships</strong>：可穿戴、机器人、工业过程合作，启动数据飞轮<br/><br/>
+            <strong>对标融资轮次：</strong>xAI 60 亿$ 种子 / SSI 50 亿$ A 轮 / World Labs 23 亿$ A 轮<br/>
+            <strong>合理 pre-money 区间：</strong>30–60 亿€（红线 100 亿€）
+            <div class="new-add" style="margin-top:8px; font-size:11px;">
+              <strong>已确认股东表：</strong><br/>
+              <strong>Lead</strong>：Cathay Innovation 🇫🇷 · Bezos Expeditions · Greycroft 🇺🇸 · Hiro Capital 🇪🇺 · HV Capital 🇪🇺<br/>
+              <strong>Strategic / Corporate</strong>：<em>NVIDIA · Samsung · Temasek 🇸🇬 · Toyota Ventures · SBVA (SoftBank Ventures Asia)</em><br/>
+              ▸ 实业巨头 + 主权基金 + 美/欧/日/新一应俱全 —— "<strong>豪华股东表已定</strong>"，新轮估值锚点已被 anchor
+            </div>
+            <div class="new-add-v5" style="margin-top:8px; font-size:11px;">
+              <strong>权威融资数据校准（张小珺《商业访谈录》披露）：</strong>
+              <ul>
+                <li><strong>Seed 轮：$1.03B（10.3 亿美元）</strong> · 投前估值 <strong>$3.5B（35 亿美元）</strong></li>
+                <li>团队规模：<strong>仅 25 人</strong>，<em>未发布任何产品</em></li>
+                <li>创立时间：<strong>2026 年 3 月</strong></li>
+                <li>地位：<strong>欧洲历史最大 Seed 轮</strong> · Neo Labs 第一笔融资<em>世界第二</em>（仅次于 Mira Murati 的 Thinking Machines Lab $2B Seed）</li>
+                <li>注：Pitchdeck 标注的 €500M 是币种/口径差异 —— 报道终值 $1.03B 等同 ~€950M</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">全球分工 · 复刻 FAIR 多极协作模式</div>
+        <div class="grid-4" style="gap:14px;">
+          <div>
+            <div style="font-family:'EB Garamond',serif; font-weight:700; color:var(--navy-deep); font-size:14px; letter-spacing:1.5px; margin-bottom:4px;">PARIS 🗼</div>
+            <div style="color:var(--navy); font-size:11px; font-weight:600; margin-bottom:4px;">Research-to-Product</div>
+            <div style="font-size:11px; color:var(--ink); line-height:1.5;">CEO + CRIO + VP Eng + COO 驻地。欧洲世界模型最强前沿实验室定位。</div>
+          </div>
+          <div>
+            <div style="font-family:'EB Garamond',serif; font-weight:700; color:var(--navy-deep); font-size:14px; letter-spacing:1.5px; margin-bottom:4px;">NEW YORK 🗽</div>
+            <div style="color:var(--navy); font-size:11px; font-weight:600; margin-bottom:4px;">Scaling · 大规模建模</div>
+            <div style="font-size:11px; color:var(--ink); line-height:1.5;">LeCun + CSO 直接督军。多模态 foundation model 训练。2026 目标 15 名核心。</div>
+          </div>
+          <div>
+            <div style="font-family:'EB Garamond',serif; font-weight:700; color:var(--navy-deep); font-size:14px; letter-spacing:1.5px; margin-bottom:4px;">MONTREAL ⚜️</div>
+            <div style="color:var(--navy); font-size:11px; font-weight:600; margin-bottom:4px;">Architectures · JEPA</div>
+            <div style="font-size:11px; color:var(--ink); line-height:1.5;">Mike Rabbat 牵头 + ex-FAIR JEPA 团队整建制。MILA 联合培养。</div>
+          </div>
+          <div>
+            <div style="font-family:'EB Garamond',serif; font-weight:700; color:var(--navy-deep); font-size:14px; letter-spacing:1.5px; margin-bottom:4px;">SINGAPORE 🇸🇬</div>
+            <div style="color:var(--navy); font-size:11px; font-weight:600; margin-bottom:4px;">Infra · 系统协同</div>
+            <div style="font-size:11px; color:var(--ink); line-height:1.5;">Min Lin 牵头 + ex-Sea AI Lab/GDM/字节 Seed。DeepSeek 模式。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 · World Labs Position -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part III · 案例研究 World Labs — 1/3</span>
+      </div>
+      <span class="page-num">19 / 27</span>
+    </div>
+    <h1 class="title">World Labs：<span class="accent">Spatial Intelligence</span> 的旗手</h1>
+    <p class="subtitle">把"3D 世界生成"做成接口入口 —— 与 AMI"预测脑"substrate 的<strong>路径分野</strong>清晰</p>
+    <div class="content">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card navy">
+          <div class="card-title">使命与定位</div>
+          <div class="card-body">
+            <strong>"Build the future of spatial intelligence —— AI that perceives, generates and interacts with the 3D world."</strong><br/><br/>
+            首款产品 <span class="em">Marble</span>：从图像/文本生成可探索的 <strong>3D Gaussian Splat 环境</strong>，面向游戏、影视预演、建筑/室内设计、XR 体验等创意工作流。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">差异化定位（vs 行业）</div>
+          <ul class="bullets">
+            <li>李飞飞担任 CEO —— <strong>ImageNet/视觉教母</strong>个人品牌</li>
+            <li>核心团队来自 <strong>NeRF / Gaussian Splat 学术正源</strong></li>
+            <li>核心 IP：<strong>3D 表征 + neural rendering + 可交互生成</strong></li>
+            <li>已形成 a16z + Radical + NEA + NVIDIA + AMD 顶级投资联盟</li>
+            <li>战略锚定：<span class="em">spatial = 下一代计算界面</span>（XR · Robotics · Metaverse 的共同需求）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>与 AMI Labs 的本质对比：</strong>同被归在"世界模型"赛道，但<strong>层级完全不同</strong>。AMI = <span class="em">认知 substrate</span>（在抽象表征空间预测、推理、规划），World Labs = <span class="em">3D 内容生成接口</span>（输出可消费的 3D 资产/环境）。<br/>
+        前者对标 OpenAI/Anthropic substrate 位，后者对标 Adobe/Unity 创意工具位。<span class="em">商业 TAM 不重叠，路径风险也不同 —— 两家是互补而非竞争</span>。
+      </div>
+      <div class="takeaway">
+        World Labs 的"非共识"不在技术 thesis（NeRF/Splat 早已主流），而在<strong>赛道押注</strong> —— 赌 spatial computing 终将取代 2D 屏幕成为主交互层。<span class="em">这是硬件/平台叙事</span>，与 AMI 的"算法 substrate"叙事是两种逻辑。
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 · World Labs Tech & Product -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part III · 案例研究 World Labs — 2/3</span>
+      </div>
+      <span class="page-num">20 / 27</span>
+    </div>
+    <h1 class="title">Marble：<span class="accent">3D Gaussian Splat 世界生成器</span></h1>
+    <p class="subtitle">首款产品形态、技术路径与最终商业逻辑 —— 以及它在 substrate 之争中的位置</p>
+    <div class="content">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-title">产品形态</div>
+          <div class="card-body" style="font-size:12px;">
+            输入：<strong>图像 / 文本</strong>（单帧或多帧）<br/>
+            输出：<strong>可漫游 3D Gaussian Splat 环境</strong> + 可编辑场景<br/><br/>
+            <span class="em">用户可"走进"生成场景</span>，与 Sora 一次性输出视频形成对照 —— spatial 而非 temporal。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">应用场景</div>
+          <ul class="bullets">
+            <li><strong>游戏开发</strong> —— 关卡资产快速原型</li>
+            <li><strong>影视预演</strong> —— virtual production previz</li>
+            <li><strong>建筑/室内设计</strong> —— 文本到房间</li>
+            <li><strong>XR 内容</strong> —— Apple Vision Pro / Quest 3</li>
+            <li><strong>合成训练数据</strong> —— 机器人/自驾仿真</li>
+          </ul>
+        </div>
+        <div class="card warm">
+          <div class="card-title gold">技术路径挑战</div>
+          <div class="card-body" style="font-size:12px;">
+            ① <strong>同质化压力</strong>：Sora/Veo/Genie/Luma 都向"可探索 3D"演进<br/>
+            ② <strong>巨头压制</strong>：OpenAI/GDM 一次升级即可吃掉 30% 用例<br/>
+            ③ <strong>非 substrate</strong>：一次性出资产，不在 inference 时被持续调用<br/>
+            ④ <strong>毛利天花板</strong>：参考 Runway/Luma 商业模式
+          </div>
+        </div>
+      </div>
+      <div class="highlight warn">
+        <strong>路径辨析：</strong>本报告 Part II 的 litmus test —— "推理时是否使用 WM 做规划/控制" —— Marble <span class="red">否</span>。它是<strong>资产生成器</strong>而非<strong>认知 substrate</strong>。<br/>
+        这并非贬义：3D 生成本身是大市场（参考 Adobe $200B 市值），但和"下一代 OpenAI"是<span class="em">不同的命题</span>。投资 World Labs 是在押 <strong>spatial computing 的接口层赢家</strong>，而不是 AGI substrate。
+      </div>
+      <div class="takeaway">
+        识别要点：World Labs 商业可见度比 AMI <strong>近</strong>（产品已上线公测、收入路径清晰），但<strong>天花板</strong>受制于"创意工具 TAM + 巨头通用模型挤压"双重约束。<span class="em">是高质量资产，但不是 100B 级别的 substrate bet</span>。
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 · World Labs Basic Info -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part III · 案例研究 World Labs — 3/3</span>
+      </div>
+      <span class="page-num">21 / 27</span>
+    </div>
+    <h1 class="title">Basic Info：<span class="accent">团队 · 融资 · 投资视角</span></h1>
+    <p class="subtitle">对照 AMI Labs 看 World Labs 的资产质量与估值合理性</p>
+    <div class="content" style="gap:14px;">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">核心团队</div>
+          <div class="card-body" style="font-size:12px; line-height:1.7;">
+            <strong>Fei-Fei Li 李飞飞</strong> · CEO/Co-founder · Stanford HAI Co-Director · ex-Google Cloud AI Chief Scientist · <span style="color:var(--gold);">ImageNet 创始人</span><br/>
+            <strong>Justin Johnson</strong> · Co-founder · ex-Stanford / Michigan · ex-FAIR · <span class="em">Visual Genome / 视觉推理学术线</span><br/>
+            <strong>Ben Mildenhall</strong> · Co-founder · ex-Google Research · <span class="em">NeRF 一作</span>（neural rendering 奠基论文）<br/>
+            <strong>Christoph Lassner</strong> · Co-founder · ex-Reality Labs / Epic Games · <strong>Pulsar / 高斯渲染</strong>系统级专家<br/><br/>
+            <strong style="color:var(--gold);">+ 团队</strong>：来自 Google Research / Meta Reality Labs / NVIDIA / Stanford CS。学术正源 + 工程落地双兼。
+          </div>
+        </div>
+        <div class="card warm">
+          <div class="card-title gold">融资历程</div>
+          <div class="card-body" style="font-size:12px;">
+            <div class="big-stat" style="margin-bottom:10px;"><span class="num gold">~$230M</span><span class="unit">Series A · 2024-09</span></div>
+            <strong>估值（post-money）：</strong>~$1B+（独角兽 · 创纪录从 Seed 到独角兽用时最短之一）<br/><br/>
+            <strong>主要投资人：</strong>Andreessen Horowitz (a16z) · Radical Ventures · NEA · NVIDIA NVentures · AMD Ventures · Eric Schmidt · Marc Benioff …<br/><br/>
+            <strong>对比 AMI Labs：</strong>
+            <ul class="bullets" style="margin-top:6px;">
+              <li>融资规模：World Labs $230M · <strong>AMI €500M</strong>（≈ 2× World Labs）</li>
+              <li>估值倍数：两家同样独角兽量级</li>
+              <li>商业可见度：World Labs <strong>近</strong>（产品已 demo） · AMI <strong>远</strong>（substrate）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">投资判断与组合视角</div>
+        <div class="grid-3" style="gap:14px;">
+          <div>
+            <div style="font-family:'EB Garamond',serif; font-weight:700; color:var(--navy-deep); font-size:14px; letter-spacing:1.5px; margin-bottom:4px;">▲ 支持论据</div>
+            <div style="font-size:11px; color:var(--ink); line-height:1.6;">spatial computing 平台叙事 · 团队学术正源 · 投资人豪华 · 产品已落地 · 收入路径清晰 · Apple Vision Pro / XR 顺风。</div>
+          </div>
+          <div>
+            <div style="font-family:'EB Garamond',serif; font-weight:700; color:#b03a3a; font-size:14px; letter-spacing:1.5px; margin-bottom:4px;">▼ 风险维度</div>
+            <div style="font-size:11px; color:var(--ink); line-height:1.6;">巨头通用模型挤压（Sora/Veo 演进吃用例）· 接口层 TAM 上限（创意工具量级）· 非 inference-loop substrate · 估值已贴满 spatial 叙事。</div>
+          </div>
+          <div>
+            <div style="font-family:'EB Garamond',serif; font-weight:700; color:var(--gold); font-size:14px; letter-spacing:1.5px; margin-bottom:4px;">★ CloudAlpha 视角</div>
+            <div style="font-size:11px; color:var(--ink); line-height:1.6;">World Labs 是<strong>世界模型 thematic basket 内的高质量资产</strong>，但与 AMI 不可替代 —— <span class="em">substrate 仓位（AMI/Physical Intel.）+ 接口仓位（World Labs/Luma）双轨配置</span>更合理。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART III-C · GOOGLE DEEPMIND (V6 NEW) ============ -->
+
+  <!-- 22 · Google DeepMind Position -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow" style="color:#15803d;">Part III · 案例研究 Google DeepMind — 1/3 <span class="v6-google-tag">V6 NEW</span></span>
+      </div>
+      <span class="page-num">22 / 27</span>
+    </div>
+    <h1 class="title">Google DeepMind：<span style="color:#15803d;">"沉默的主权基金"</span> · 不是缺席，是双线布局</h1>
+    <p class="subtitle">既押 LLM (Gemini) 也押 World Model (Genie / SIMA / Robotics) —— 大厂里唯一全栈布局 substrate + product 的玩家</p>
+    <div class="content">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card" style="border-color:#15803d;">
+          <div class="card-title" style="color:#15803d;">学术正源 · 30 年 WM 研究脉络</div>
+          <div class="card-body">
+            现代 RL World Model 的几乎所有里程碑都出自 DeepMind：<br/>
+            <strong>Dreamer V1/V2/V3</strong> (Hafner et al., 2019-2023) · <strong>MuZero</strong> (Schrittwieser et al., 2019) · <strong>MERLIN</strong> · <strong>Plan2Explore</strong> · <strong>DayDreamer</strong>。<br/><br/>
+            <span class="em">Hassabis 的 neuroscience 背景</span>（剑桥认知神经博士）—— DM 长期 thesis 与 LeCun 的"Predictive Brain"在哲学上有共鸣，只是工程优先级不同。
+          </div>
+        </div>
+        <div class="card navy">
+          <div class="card-title">2024-2025 旗舰矩阵（公开发布）</div>
+          <ul class="bullets">
+            <li><strong>Genie 1 / 2 / 3</strong>（Feb 2024 / Dec 2024 / Aug 2025）—— 单图 → 可玩 3D 世界，Genie 3 实现 minutes-level 一致性</li>
+            <li><strong>Veo 1 / 2 / 3</strong>（2024-2025）—— 视频生成 + 原生音频 + 物理感知，Veo 3 是 Sora 的直接对标</li>
+            <li><strong>SIMA / SIMA 2</strong>（Mar 2024 / 2025）—— 通用 instructable agent，跨数十个 3D game 环境</li>
+            <li><strong>Gemini Robotics</strong>（Mar 2025）—— VLA 模型，spatial + action understanding</li>
+            <li><strong>Project Astra</strong>—— 多模态 always-on assistant，AR glass / phone grounding 锚点</li>
+          </ul>
+        </div>
+      </div>
+      <div class="v6-google">
+        <strong>与 AMI / World Labs 的本质区别 · 3 条战略 implication：</strong>
+        <ul>
+          <li><em>① 不需要"反向 OpenAI"叙事</em> —— DM 本身就是 OpenAI 的对手；战略不需要"逃出硅谷"自我定位</li>
+          <li><em>② 全栈算力 + TPU 飞轮</em> —— Gemini 是 <strong>TPU-native 视频原生模型</strong>，AMI/World Labs 反而是 TPU 的下游客户；compute 不是 DM 的约束</li>
+          <li><em>③ 双线布局 vs 单押</em> —— DM 同时做 <strong>substrate (Genie / SIMA / Robotics)</strong> + <strong>product (Gemini)</strong>，不被路径选择绑架；这是 AMI 没有的"对冲"</li>
+        </ul>
+        <strong>但有一个 Saining 在 v5 提到的硬伤：</strong> DM 是大厂 —— 存在"<em>资源分配已与 researcher 判断脱钩</em>"的价值链困境（v3 红色 callout 同源批评）。这是 AMI 跑得出"非共识 substrate"窗口的<strong>根本原因</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- 23 · Google DeepMind Product Matrix -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow" style="color:#15803d;">Part III · 案例研究 Google DeepMind — 2/3 <span class="v6-google-tag">V6 NEW</span></span>
+      </div>
+      <span class="page-num">23 / 27</span>
+    </div>
+    <h1 class="title">DeepMind WM 研究脉络：<span style="color:#15803d;">从 MuZero 到 Genie 3</span> · 30 年时间线</h1>
+    <p class="subtitle">每个产品对应不同 WM thesis 切片 —— 这是 DM"组合式 R&D"的真实形态</p>
+    <div class="content">
+      <table class="compare" style="font-size:11px;">
+        <thead>
+          <tr>
+            <th style="width:18%">产品 / 论文</th>
+            <th style="width:14%">时间</th>
+            <th>WM Thesis · 战略意图</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">World Models (Ha & Schmidhuber)</td>
+            <td>2018</td>
+            <td>RL agent + VAE + RNN —— <em>奠基性论文</em>。Ha 现在 SakanaAI；这条线在 DM 内部由 Hafner 接续</td>
+          </tr>
+          <tr>
+            <td class="col-name"><strong>MuZero</strong></td>
+            <td>2019</td>
+            <td>学习 game world model + planning，Atari/围棋/将棋全面 SOTA。<em>"WM + planning"范式的工程证明</em></td>
+          </tr>
+          <tr>
+            <td class="col-name"><strong>Dreamer V1/V2/V3</strong></td>
+            <td>2019-2023</td>
+            <td>latent space WM + RL。V3 在 MineCraft 钻石任务零样本 SOTA。<em>JEPA 之外的另一条 latent prediction 路线</em></td>
+          </tr>
+          <tr style="background:rgba(21,128,61,0.06);">
+            <td class="col-name"><strong>Genie</strong></td>
+            <td>Feb 2024</td>
+            <td>单图 → 可玩 2D 平台游戏；用 unsupervised video learning 学 latent action space</td>
+          </tr>
+          <tr style="background:rgba(21,128,61,0.06);">
+            <td class="col-name"><strong>Genie 2</strong></td>
+            <td>Dec 2024</td>
+            <td>单图 → 可玩 <strong>3D 世界</strong>，秒级一致性；用于训练 SIMA agent 的合成环境</td>
+          </tr>
+          <tr style="background:rgba(21,128,61,0.12);">
+            <td class="col-name"><strong>Genie 3</strong></td>
+            <td>Aug 2025</td>
+            <td><strong>实时交互 + minutes-level 一致性</strong> —— 公开 demo 显示对物理规律 (重力、碰撞、流体) 有<em>近似但非完美</em>建模。<em>这是大厂在 substrate 路径上最接近"WM 涌现"的产品</em></td>
+          </tr>
+          <tr>
+            <td class="col-name">SIMA / SIMA 2</td>
+            <td>Mar 2024 / 2025</td>
+            <td>跨多个 3D 游戏的通用 instructable agent；数千 hours 人类演示训练</td>
+          </tr>
+          <tr style="background:rgba(21,128,61,0.06);">
+            <td class="col-name"><strong>Veo 3</strong></td>
+            <td>May 2025</td>
+            <td>视频生成 + 原生音频 + 改进的物理一致性。<em>Saining v4/v5 提到的"Gemini Veo 蒸馏方向"指的就是这个</em></td>
+          </tr>
+          <tr style="background:rgba(21,128,61,0.06);">
+            <td class="col-name"><strong>Gemini Robotics</strong></td>
+            <td>Mar 2025</td>
+            <td>基于 Gemini 的 VLA 模型 + Robotics-ER (embodied reasoning) 变体。直接对标 OpenAI Robotics、Physical Intelligence π0</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="v6-google">
+        <strong>组合 implication：</strong> DM 在 WM 赛道是<em>"全谱系玩家"</em> —— substrate（Dreamer/MuZero）+ 生成式（Genie/Veo）+ Robotics（Gemini Robotics）+ 通用 agent（SIMA）四条路并行。这是 AMI/World Labs 任何单一公司都不具备的<strong>组合对冲能力</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 · Google DeepMind 战略与投资 implication -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow" style="color:#15803d;">Part III · 案例研究 Google DeepMind — 3/3 <span class="v6-google-tag">V6 NEW</span></span>
+      </div>
+      <span class="page-num">24 / 27</span>
+    </div>
+    <h1 class="title">投资 implication：<span style="color:#15803d;">"沉默但最危险"</span>的 substrate 玩家</h1>
+    <p class="subtitle">三条战略 implication + 对 AMI / World Labs 的具体影响</p>
+    <div class="content">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="card" style="border-color:#15803d;">
+          <div class="card-title" style="color:#15803d;">▲ 支持论据</div>
+          <ul class="bullets">
+            <li>TPU 飞轮 —— 自有硬件 + 自有模型，闭环 cost 优势</li>
+            <li>Hassabis 哲学共鸣 —— 长期 thesis 不亚于 AMI</li>
+            <li>无融资压力 —— Alphabet $300B+ 现金可烧</li>
+            <li>研究文化 —— 对长周期 substrate 容忍度高于 OpenAI / Meta</li>
+          </ul>
+        </div>
+        <div class="card warm">
+          <div class="card-title gold">▼ 风险维度</div>
+          <ul class="bullets">
+            <li>价值链脱钩（Saining v5 critique）—— 内部 researcher 被战略绑死在 Coding/Search/Veo 直播生成上</li>
+            <li>Gemini 商业化压力 —— 卷 LLM 主战场，substrate 难拿到 top 资源</li>
+            <li>"反共识叙事 zero" —— DM 不会孵化 AMI-style 派系出走的 spinoff</li>
+            <li>组织惰性 —— 大厂的 organizational tax</li>
+          </ul>
+        </div>
+        <div class="card navy">
+          <div class="card-title">★ CloudAlpha 视角</div>
+          <ul class="bullets">
+            <li>Alphabet 股价中 substrate 选项<strong>未被定价</strong> —— 隐含期权</li>
+            <li>Genie 3 → 4 是<em>关键观察点</em>：如果出现"涌现规划"或 hierarchical planning，AMI 窗口压缩</li>
+            <li>双轨配置：AMI（纯种 substrate bet）+ Alphabet（substrate option + LLM hedge）</li>
+            <li>不必二选一 —— 两家路径不冲突</li>
+          </ul>
+        </div>
+      </div>
+      <div class="v6-google">
+        <strong>三条结构性 implication：</strong>
+        <ul>
+          <li><em>① TPU 飞轮把 AMI 锁进 Google 算力生态</em> —— AMI Singapore infra team 不得不用 TPU；这意味着 Alphabet 即使不押 substrate 路径，也通过基础设施层间接 anchor 到 AMI 的成功</li>
+          <li><em>② Hassabis 不发 LeCun 式公开论战</em> —— 但 DM 内部"Predictive Brain"路线一直存在（Dreamer/MuZero/Genie 即是证据）；DM 的攻击姿态是<strong>静默碾压而非论战</strong></li>
+          <li><em>③ DM 的"全谱系组合"对 World Labs 比对 AMI 更危险</em> —— Genie 3 直接打 World Labs 的 3D 生成位；AMI 的 Predictive Brain substrate 位 DM 暂未 single-bet</li>
+        </ul>
+        <strong>跟踪指标 (绿色补充)：</strong> Genie 4 发布性能（2026 Q4 ?）· Gemini Robotics 商业部署节奏 · DeepMind 内部"World Model"组的 publication output 频率 · Hassabis 公开声明对 LeCun 路径的态度。
+      </div>
+      <div class="v6-correct">
+        <strong>对 v3-v5 框架的关键校正：</strong>之前把 Google 列入"生成式接口/模拟器"赛道（Slide 11 / 13）<em>过于简化</em> —— DM 实际上同时跑着 Dreamer / MuZero substrate 路线和 Veo / Genie 生成路线。<strong>"DM 缺席 substrate 赛道" 是错的判断</strong>，正确表述是"<strong>DM 在 substrate 赛道上是低调玩家而非缺席者</strong>"。这个修正不改变 AMI 的稀缺性论断（AMI 仍是<em>外部可投资的 pure-play substrate</em>），但需要把 Alphabet 视为<strong>隐性 substrate 期权</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART IV · 投资视角 ============ -->
+
+  <!-- 25 · Industry-level opportunity & risk -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part IV · 投资视角 — 1/3</span>
+      </div>
+      <span class="page-num">25 / 27</span>
+    </div>
+    <h1 class="title"><span class="accent">行业级</span>机会与风险</h1>
+    <p class="subtitle">把世界模型作为一个 thematic basket 来思考</p>
+    <div class="content">
+      <div class="dual-list">
+        <div class="opp">
+          <h3>▲ 行业级机会</h3>
+          <ol>
+            <li><strong>非共识但正确的 thesis</strong>。"LLM 不是 AGI 路径"在主流仍未充分定价；如果对，预测脑赛道整体重估。</li>
+            <li><strong>稀缺性结构</strong>。预测脑路径全球纯种公司 < 6 家，外部可投 < 3 家，估值多倍 alpha 空间。</li>
+            <li><strong>下游 TAM 重估</strong>。制造/机器人/可穿戴/企业自动化第一次被 AI 化 —— 比 LLM TAM 大 3-5 倍。</li>
+            <li><strong>算力 mix 切换受益方</strong>。训练→推理算力比例改变，利好 inference-optimized 芯片（Groq/Cerebras）和 search-time compute 提供方。</li>
+            <li><strong>地缘多元化</strong>。预测脑赛道欧洲（AMI）、中国（字节 Seed）、美国（Physical Intel.）三极并存，配置上比 LLM 赛道（美国独大）更分散。</li>
+            <li><strong>数据 moat 可建立</strong>。具身智能数据 + 工业传感器流是稀缺资产，比文本 moat 强。</li>
+          </ol>
+        </div>
+        <div class="risk">
+          <h3>▼ 行业级风险</h3>
+          <ol>
+            <li><strong>路径风险</strong>。"预测脑"是技术 thesis，过去 5 年 LeCun 反复讲，<span style="color:#b03a3a">仍未在大规模商业产品上击败 LLM</span>。可能需要 5–8 年才有 PMF。</li>
+            <li><strong>scale 验证缺口</strong>。JEPA 在小规模 SOTA；尚未证明在<strong>百亿参数 / 万亿 token 级别</strong>仍优于 generative。这是核心未知。</li>
+            <li><strong>商业化路径偏长</strong>。工业合作 ASP 高但销售周期长；产品级 API 需 substrate 模型先成熟。<span style="color:#b03a3a">3 年内难看 meaningful revenue</span>。</li>
+            <li><strong>大厂 fast-follow</strong>。Meta 残留 FAIR / DeepMind / Google Brain 都可快速跟进。开源策略意味着护城河浅。</li>
+            <li><strong>定义之争</strong>。"World Model" 概念被泛化稀释 —— 如果资本市场最终采纳"长视频生成 = 世界模型"，substrate 玩家估值反而被抑制。</li>
+            <li><strong>地缘合规</strong>。中国 substrate 玩家（字节 Seed）受制于美国出口管制；美国玩家在欧洲落地受 EU AI Act 影响。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="new-add">
+        <strong>Investment Memo 5 类风险结构化框架 (补充视角)：</strong>
+        <ul>
+          <li><em>① Fundamental Research Risk</em> —— WM 能否 scale 如 LLM？JEPA 能否在实证上跑赢 generative？预测是否足够通向 GI？</li>
+          <li><em>② Time Horizon</em> —— 5–10 年才有 meaningful commercialization；近期产出仅限 research / prototype</li>
+          <li><em>③ Incumbent Convergence</em> —— OpenAI/DeepMind 已在做多模态 + WM-like 组件，护城河浅</li>
+          <li><em>④ Commercialization</em> —— <strong>无 product roadmap、无 GTM、无 defined initial use case</strong>（这是最硬的短期 gap）</li>
+          <li><em>⑤ Valuation</em> —— multi-billion 估值 + 无产品 = <strong>容错率极低</strong>，回报必须靠 breakthrough-level 成功</li>
+        </ul>
+      </div>
+      <div class="new-add-v4">
+        <strong>硬件落地瓶颈 · On-Device Learning — 一个常被忽略的中长期风险：</strong>
+        <ul>
+          <li><strong>模型 → 芯片集成</strong> 面临两难：① RAM 爆炸（视频 token 数十倍于文本）② 模型一换，整块芯片要扔（内嵌专用化）</li>
+          <li>这就是为什么大厂从 <em>软件方向（RL / continual learning）</em> 切入而非硬件 —— 硬件门槛太高</li>
+          <li>对标公司：Inflectable Intelligence / Loving Machines —— 在做"<em>grounding learning</em>"（机器人实时反馈喂回模型再学习）</li>
+          <li>真正的 <strong>Self-Improving World Model Agents</strong> 必须 grounded in physical world —— 这是 substrate 落地的"最后一公里"，比 model 训练更卡 PMF</li>
+        </ul>
+        <strong>对 AMI 的 implication：</strong> 即使模型本身突破，<em>下游硬件 partner</em>（Meta Ray-Ban / Tesla bot / 1X / Figure 等）的成熟节奏会决定 AMI 的实际商业化时点。这是 Memo Time Horizon Risk 的具体技术拆解。
+      </div>
+      <div class="v6-correct">
+        <strong>对立 thesis · "AGI 可能不需要新架构"（Grokking + Scaling Law 视角）：</strong>
+        <ul>
+          <li><em>Grokking 实证</em>：田渊栋等 mechanistic interp 研究显示 Transformer 在 scale + 训练时间足够后会从机械记忆<strong>突然跃迁</strong>到算法级泛化表征 —— 即"<strong>逻辑/规则是涌现结果而非设计品</strong>"</li>
+          <li><em>对 Saining/LeCun thesis 的核心反驳</em>：substrate 派假设"架构不显式支持的能力无法稳定出现"；Grokking 系统性削弱该前提</li>
+          <li><em>Scaling Law 仍在早中期</em>：DeepMind / Anthropic 一线工程师反复报告"长期工程问题在 scale 跨过临界点后<em>直接消失</em>"；尚无能力饱和信号</li>
+          <li><em>真正的瓶颈</em>：高质量结构化数据供给 / 算力 vs 能耗 / 训练目标抗 shortcut —— <strong>都不是架构问题</strong></li>
+        </ul>
+        <strong>对本报告的修正：</strong> "AMI 是 high-conviction long" 仍成立，但<em>不应基于"LLM 必败"</em>。更稳妥的 framing：<strong>AMI 是非共识 substrate 路径的最优 pure-play，但 LLM 路径的 scaling 仍是显著概率事件 —— 组合应同时持有</strong>。这与 v3-v5"非共识 = 必赢"的 framing 是<em>更平衡的对冲版</em>。
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining 亲述 · 创业者真实风险视角：</strong>
+        <ul>
+          <li><strong>"中等 paper 陷阱"（类比"中等收入陷阱"）</strong>
+            <p class="quote">"在学校里，由于 resource 限制，导致你没办法真的把 idea 变成新的 breakthrough。你会发一些不错的论文，但卡在那里上不去。"</p>
+            ▸ AMI 必须 deliver research breakthrough 才能跳出陷阱，<em>否则就是一家"不错但不够伟大的实验室"</em>
+          </li>
+          <li><strong>LLM 的 controllability/safety 是结构性缺陷（非 AMI 风险，而是行业风险）</strong>
+            <p class="quote">"LLM 存在 structural 安全性和可控性的问题。可控性完全靠 fine-tuning 和 alignment 实现。但真正的世界模型不需要这样做 —— 你可以预测你的 action 会 lead to what consequence，在 inference time 自然避免。"</p>
+            ▸ 例：机器人切菜会不会转身砍人？LLM 只能靠喂数据；WM 可以预知后果。<em>这是 substrate 范式更安全的硬技术理由</em>
+          </li>
+          <li><strong>悲凉的 researcher 底色</strong>
+            <p class="quote">"researcher 的宿命 —— 大家底色都挺悲凉的。research 求索本身就是在暗无天日的地方摸索。真正快乐的时光只有 5%–10%。"</p>
+            ▸ 这是 founder 心态的真实信号 —— 不是 hype，而是冷静。<em>反而对长期 commitment 是好的</em>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 · Decision framework -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="header-left">
+        <img src="assets/cloudalpha-icon.jpg" class="header-logo">
+        <div class="header-text">CloudAlpha</div>
+        <div class="header-divider"></div>
+        <span class="eyebrow">Part IV · 投资视角 — 2/3</span>
+      </div>
+      <span class="page-num">26 / 27</span>
+    </div>
+    <h1 class="title">CloudAlpha 决策框架</h1>
+    <p class="subtitle">投不投世界模型赛道（以及具体标的），归根结底取决于这三个问题</p>
+    <div class="content">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-title">问题 1 · 范式判断</div>
+          <div class="card-body">
+            <strong>"LLM/Diffusion 是不是 AGI 终局？"</strong><br/><br/>
+            如果 YES → 不投世界模型赛道，加仓 OpenAI/Anthropic/NVIDIA。<br/>
+            如果 NO → 配置预测脑标的（AMI / Physical Intel. / 字节 Seed exposure）。<br/><br/>
+            <span class="em">CloudAlpha 视角：50/50，但提供<strong>不对称回报</strong> —— 下行有限，上行 10×+。</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">问题 2 · 时间窗口</div>
+          <div class="card-body">
+            <strong>"WM → 商业产品需要几年？"</strong><br/><br/>
+            乐观：2-3 年（可穿戴/机器人 PoC）<br/>
+            中性：4-6 年（substrate 标准化）<br/>
+            悲观：8-10 年（仍研究阶段）<br/><br/>
+            <span class="em">基金 horizon 必须能支持中性 —— 5 年期以下基金慎入。</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">问题 3 · 估值锚</div>
+          <div class="card-body">
+            <strong>"AMI 500m€ → pre-money 多少合适？"</strong><br/><br/>
+            参考：xAI / SSI / World Labs 同期 multiple<br/>
+            合理：<span class="em">30–60 亿€ pre-money</span><br/>
+            红线：<span style="color:#b03a3a">> 100 亿€ pre-money</span><br/><br/>
+            <span class="em">超线则需要 Tier-1 客户/数据合同 backing。</span>
+          </div>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>战略定位：</strong>与 LLM 类（OpenAI/Anthropic）和应用层（Cursor/Perplexity）形成<strong>三足鼎立</strong>结构。<br/>
+        <strong>核心追踪指标：</strong>① AMI Video 模型 2026 Q4 发布性能；② Tier-1 工业合作伙伴数量；③ DINOv3 后续版本下游采用率；④ LeCun 全职状态；⑤ 字节 Seed / 智源对外融资动作。
+      </div>
+      <div class="new-add">
+        <strong>前瞻指标 · 别盯 ARR：</strong> Substrate 阶段公司不该用 ARR 评估 ——
+        <ul>
+          <li><em>API 调用量 (User Feedback)</em> —— 真实下游使用</li>
+          <li><em>Benchmark 表现</em> —— 技术拐点先行</li>
+          <li><em>用户体感跃迁</em> (User Experience step-change) —— 通常意味着拐点已发生</li>
+        </ul>
+        <strong>Strategic Positioning 类比：</strong> AMI = <em>deep tech option on the future of AI architectures</em> —— 类比 <strong>Early DeepMind</strong> / <strong>OpenAI pre-ChatGPT</strong> 时期。Memo 评级 <strong>HIGH RISK / HIGH UPSIDE · Low-probability, High-impact</strong>。 与 CloudAlpha 自身判断 (50/50 + 不对称回报) 一致。
+      </div>
+      <div class="new-add-v4">
+        <strong>"现在是 WM 的 GPT-2.5 时刻"：</strong>
+        <ul>
+          <li>WM 现在不是要类比 Anthropic 当下，而是<strong>类比 2023 年初的 GPT</strong> —— 火起来之前的非共识阶段</li>
+          <li>真正引爆是 <em>GPT-3 → 3.5 阶段</em>（user download 涌现），WM 的等价时刻还没出现</li>
+          <li><strong>Lead indicator 补强</strong>：除了用户体感，还要看 OpenAI / Gemini 在 vision 方向 pivot 哪条路 —— "他们会先去做 Coding 还是 Robotics"，这是大厂用脚投票</li>
+          <li>已知信号：Gemini 苹果合约 + Veo 蒸馏方向、OpenAI 录音笔/项链方向 —— 都说明 substrate 战还没真正打响</li>
+        </ul>
+        <strong>"挖人能力"作为前瞻指标：</strong> 评估两家公司 long-term moat 不看专利不看数据，<em>看创始人能否吸引顶级共同作者</em> —— 看 Meta FAIR 出来的人去哪、Stanford AI Lab 出来的人去哪，比 citation 更精准。AMI 已完成 ex-FAIR JEPA team 整建制吸纳，是当前最强 signal。
+      </div>
+      <div class="v6-correct">
+        <ul>
+          <li>把 substrate 配置拆成 <strong>two legs</strong>：
+            <ul>
+              <li>① <em>Pure-play substrate</em> —— AMI Labs（外部可投，high-conviction，非共识 alpha 来源）</li>
+              <li>② <span style="color:#15803d; font-weight:700;">Substrate option</span> —— Alphabet（DM 通过 Genie / MuZero / Dreamer 提供 substrate 隐性敞口；TPU 飞轮 + 现金流 hedge LLM 持续 scaling 风险）</li>
+            </ul>
+          </li>
+          <li><em>逻辑</em>：如果 Grokking + Scaling Law thesis 对，Alphabet 受益；如果 substrate 范式对，AMI 受益；两条路<strong>不是互斥的</strong>，组合双押</li>
+        </ul>
+      </div>
+      <div class="new-add-v5">
+        <strong>Saining 亲述 · "终极交付物 = research breakthrough"：</strong>
+        <p class="quote">"我们公司最重要的产品是一个 research breakthrough。所有事情的逻辑都建立在'in research we can make another breakthrough'。下一个新的 AI 革命——你可以叫它'世界模型的革命'——它跟 LLM fundamentally 不一样，它至少是一个 Transformer 或者 ChatGPT level 的事情。"</p>
+        <strong>对投资人的明确信号：</strong>
+        <p class="quote">"Yann 在这融资确实不难。但是还要看后面我们到底能不能 deliver 我们的 mission。"</p>
+        <p class="quote">"做 research 也是一样，你们越不相信我，我越 happy。"</p>
+        <strong>组织哲学差异 (vs 主流大厂)：</strong>
+        <ul>
+          <li>不要"superhero researcher"型成名权威 —— 不相信化学反应论</li>
+          <li>要 mission-driven 年轻人 —— 给上升通道、给可见度、让他们有人物弧光</li>
+          <li>反对"每个人都是巨大 machine 中可被替换的螺丝钉"的内卷文化</li>
+        </ul>
+        <strong>"反向 OpenAI" 的核心战略价值：</strong> AMI 不是在 LLM 现金牛上对垒 —— 是在 substrate 范式革命上抢"<em>定义下一个时代</em>"的位置。这是 v3 Memo "Early DeepMind / OpenAI pre-ChatGPT" 类比的更深层支撑 —— 但<em>更激进</em>：这次不是模仿那段历史，而是要"反着写"那段历史。
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 · End -->
+  <section class="slide end">
+    <img src="assets/cloudalpha-logo.jpg" class="end-logo">
+    <div class="end-title">World Models<br/><span class="gold">— The Next AI Paradigm</span></div>
+    <div class="end-sub">
+      "Real-world AI impact requires a paradigm shift toward<br/>world-models powered AI systems<br/>that can operate on continuous, high-dimensional, and noisy data."
+    </div>
+    <div style="font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:3px; color:var(--gray-light); margin-top:20px;">
+      CLOUDALPHA INVESTMENT RESEARCH · 2026-05 · CONFIDENTIAL
+    </div>
+    <div style="font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:2px; color:var(--gray-light); margin-top:6px;">
+      SOURCES: AMI LABS PITCHDECK V1 · SCIENTIFIC DECK · DEC 2025 · INDUSTRY ANALYSIS
+    </div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">‹</button>
+  <span class="counter" id="counter">1 / 27</span>
+  <button id="next">›</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+
+  function update() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${total}`;
+    progress.style.width = `${((current + 1) / total) * 100}%`;
+  }
+
+  document.getElementById('prev').addEventListener('click', () => { current = (current - 1 + total) % total; update(); });
+  document.getElementById('next').addEventListener('click', () => { current = (current + 1) % total; update(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { current = (current + 1) % total; update(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { current = (current - 1 + total) % total; update(); }
+    else if (e.key === 'Home') { current = 0; update(); }
+    else if (e.key === 'End') { current = total - 1; update(); }
+  });
+  update();
+</script>
+
+</body>
+</html>
